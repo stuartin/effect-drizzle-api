@@ -1,0 +1,34 @@
+{
+  "name": "tfc-effect-2",
+  "private": true,
+  "type": "module",
+  "overrides": {
+    "@effect/platform-node-shared": "4.2.0"
+  },
+  "packageManager": "bun@1.4.2",
+  "scripts": {
+    "check": "bun run --if-present lint && bun run type-check && bun run --if-present infra:check",
+    "type-check": "turbo run type-check",
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "clean": "turbo run clean && git clean -xdf node_modules .cache .turbo dist tsconfig.tsbuildinfo",
+    "format": "biome check --write",
+    "format:check": "biome check",
+    "lint": "biome lint",
+    "test": "turbo run test",
+    "prepare": "effect-language-service patch"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.11",
+    "@biomejs/biome": "2.6.7",
+    "vitest": "^5.1.0",
+    "@effect/language-service": "^0.87.5",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/config-typescript"
+  ]
+}
