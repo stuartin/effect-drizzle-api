@@ -1,10 +1,13 @@
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
-import type { Effect } from "effect";
+import { type Effect, Schema } from "effect";
 import type { DBError, DBNotFoundError } from "./errors";
+
+export const DBID = Schema.Int;
+export type DBID = typeof DBID.Type;
 
 export type Repository<Select, Insert, Update> = {
   readonly get: (
-    id: number,
+    id: DBID,
   ) => Effect.Effect<Select, DBNotFoundError | EffectDrizzleQueryError>;
   readonly list: () => Effect.Effect<
     ReadonlyArray<Select>,
@@ -14,13 +17,13 @@ export type Repository<Select, Insert, Update> = {
     insert: Insert,
   ) => Effect.Effect<Select, EffectDrizzleQueryError | DBError>;
   readonly update: (
-    id: number,
+    id: DBID,
     input: Update,
   ) => Effect.Effect<
     Select,
     DBNotFoundError | EffectDrizzleQueryError | DBError
   >;
   readonly delete: (
-    id: number,
+    id: DBID,
   ) => Effect.Effect<void, DBNotFoundError | EffectDrizzleQueryError>;
 };
