@@ -1,24 +1,12 @@
 import { BunHttpServer, BunRuntime } from "@effect/platform-bun";
-import { Api } from "@repo/domain/Api";
 import { Array as Arr, Effect, Layer, String as Str } from "effect";
 import { HttpRouter, HttpServer } from "effect/http";
-import { HttpApiBuilder } from "effect/http-api";
 import { ApiDocsRoutes } from "./api/Docs";
-import { HealthHandlers } from "./api/Health";
-import { HelloHandlers } from "./api/Hello";
-import { HelloRateLimit } from "./api/HelloRateLimit";
 import { TodoRoutes } from "./api/Todo";
-import { ServerConfig } from "./ServerConfig";
-import { TodoRepositoryLayer } from "./services/TodoRepository";
-
-const ApiRouter = HttpApiBuilder.layer(Api).pipe(
-  Layer.provide([HealthHandlers, HelloHandlers]),
-  Layer.provide(HelloRateLimit),
-);
+import { ServerConfig } from "./config";
 
 // NOTE: Modules append additional routers through Layer.mergeAll.
-const RouterDependencies = Layer.mergeAll(TodoRepositoryLayer);
-const AllRouters = Layer.mergeAll(ApiRouter, ApiDocsRoutes, TodoRoutes);
+const AllRoutes = Layer.mergeAll(ApiDocsRoutes, TodoRoutes);
 
 // NOTE: Modules append additional server layers through Layer.mergeAll.
 const ServerLayers = Layer.mergeAll(BunHttpServer.layerConfig(ServerConfig));
@@ -34,7 +22,7 @@ const main = Effect.gen(function* () {
     Effect.annotateLogs({ allowedOrigins }),
   );
 
-  const CorsRouters = AllRouters.pipe(
+  const CorsRouters = AllRoutes.pipe(
     Layer.provide(
       HttpRouter.cors({
         allowedOrigins,
@@ -48,7 +36,6 @@ const main = Effect.gen(function* () {
 
   return HttpRouter.serve(CorsRouters).pipe(
     HttpServer.withLogAddress,
-    Layer.provide(RouterDependencies),
     Layer.provide(ServerLayers),
   );
 }).pipe(Layer.unwrap, Layer.launch);

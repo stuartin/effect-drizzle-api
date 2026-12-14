@@ -17,10 +17,8 @@
     "vitest": "^5.1.0"
   },
   "exports": {
-    "./AppConfig": "./src/AppConfig.ts",
-    "./AuthApi": "./src/AuthApi.ts",
     "./Api": "./src/Api.ts",
-    "./Todo": "./src/Todo.ts",
-    "./TodoApi": "./src/TodoApi.ts"
+    "./Todo": "./src/todos/Todo.ts",
+    "./TodoApi": "./src/todos/TodoApi.ts"
   }
 }

@@ -1,16 +1,16 @@
-import { TodoApi } from "@repo/domain/TodoApi";
+import { TodoRepository } from "@repo/db/TodoRepository";
+import { Api } from "@repo/domain/Api";
 import { Effect, Layer } from "effect";
 import { HttpApiBuilder } from "effect/http-api";
-import { TodoRepository } from "../services/TodoRepository";
 
-const TodoHandlers = HttpApiBuilder.group(TodoApi, "todos", (handlers) =>
+const TodoHandlers = HttpApiBuilder.group(Api, "todos", (handlers) =>
   Effect.gen(function* () {
     const todos = yield* TodoRepository;
 
     return handlers
-      .handle("create", ({ payload }) => todos.create(payload))
-      .handle("list", () => todos.list)
       .handle("get", ({ params }) => todos.get(params.id))
+      .handle("list", todos.list)
+      .handle("create", ({ payload }) => todos.create(payload))
       .handle("update", ({ params, payload }) =>
         todos.update(params.id, payload),
       )
@@ -20,6 +20,7 @@ const TodoHandlers = HttpApiBuilder.group(TodoApi, "todos", (handlers) =>
   }),
 );
 
-export const TodoRoutes = HttpApiBuilder.layer(TodoApi).pipe(
+export const TodoRoutes = HttpApiBuilder.layer(Api).pipe(
   Layer.provide(TodoHandlers),
+  Layer.provide(TodoRepository.layer),
 );

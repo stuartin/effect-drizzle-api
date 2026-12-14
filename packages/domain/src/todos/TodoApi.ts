@@ -1,12 +1,7 @@
 import { DBID } from "@repo/db/types";
 import { Schema } from "effect";
-import {
-  HttpApi,
-  HttpApiEndpoint,
-  HttpApiGroup,
-  HttpApiSchema,
-} from "effect/http-api";
-import { ApiError, ApiNotFoundError } from "../errors";
+import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema } from "effect/http-api";
+import { ApiError, ApiNotFoundError, ApiQueryError } from "../errors";
 import { InsertTodos, Todo, UpdateTodos } from "./Todo";
 
 export class TodoGroup extends HttpApiGroup.make("todos")
@@ -14,20 +9,20 @@ export class TodoGroup extends HttpApiGroup.make("todos")
     HttpApiEndpoint.get("get", "/:id", {
       params: { id: DBID },
       success: Todo,
-      error: ApiNotFoundError,
+      error: [ApiNotFoundError, ApiQueryError],
     }),
   )
   .add(
     HttpApiEndpoint.get("list", "/", {
       success: Schema.Array(Todo),
-      error: ApiError,
+      error: ApiQueryError,
     }),
   )
   .add(
     HttpApiEndpoint.post("create", "/", {
       payload: InsertTodos,
       success: Todo.pipe(HttpApiSchema.status(201)),
-      error: ApiError,
+      error: [ApiError, ApiQueryError],
     }),
   )
   .add(
@@ -35,16 +30,14 @@ export class TodoGroup extends HttpApiGroup.make("todos")
       params: { id: DBID },
       payload: UpdateTodos,
       success: Todo,
-      error: ApiError,
+      error: [ApiNotFoundError, ApiError, ApiQueryError],
     }),
   )
   .add(
     HttpApiEndpoint.delete("delete", "/:id", {
       params: { id: DBID },
       success: HttpApiSchema.NoContent,
-      error: ApiError,
+      error: [ApiQueryError],
     }),
   )
   .prefix("/todos") {}
-
-export const TodoApi = HttpApi.make("TodoApi").add(TodoGroup);

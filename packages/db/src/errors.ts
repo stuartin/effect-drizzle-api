@@ -8,3 +8,5 @@ export class DBNotFoundError extends Schema.TaggedError<DBNotFoundError>()(
 export class DBError extends Schema.TaggedError<DBError>()("DBError", {
   message: Schema.String,
 }) {}
+
+export { EffectDrizzleQueryError } from "drizzle-orm/effect-core";

@@ -14,7 +14,6 @@
   "dependencies": {
     "@effect/platform-bun": "4.2.0",
     "@effect/sql-sqlite-bun": "4.2.0",
-    "@repo/domain": "workspace:*",
     "drizzle-orm": "^1.0.0-rc.6",
     "effect": "4.2.0"
   },

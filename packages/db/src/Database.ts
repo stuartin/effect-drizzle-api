@@ -1,7 +1,7 @@
 import { SqliteClient } from "@effect/sql-sqlite-bun";
-import { DBConfig } from "@repo/domain/AppConfig";
 import * as SqliteDrizzle from "drizzle-orm/effect-sqlite-bun";
 import { Config, Effect } from "effect";
+import { DBConfig } from "./config";
 import { relations } from "./relations";
 
 const SqliteClientLayer = SqliteClient.layerConfig(

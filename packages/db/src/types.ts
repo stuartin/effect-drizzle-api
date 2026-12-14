@@ -23,7 +23,5 @@ export type Repository<Select, Insert, Update> = {
     Select,
     DBNotFoundError | EffectDrizzleQueryError | DBError
   >;
-  readonly delete: (
-    id: DBID,
-  ) => Effect.Effect<void, DBNotFoundError | EffectDrizzleQueryError>;
+  readonly delete: (id: DBID) => Effect.Effect<void, EffectDrizzleQueryError>;
 };

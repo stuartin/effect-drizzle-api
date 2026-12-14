@@ -7,6 +7,7 @@
       "devDependencies": {
         "@biomejs/biome": "2.6.7",
         "@effect/language-service": "^0.87.5",
+        "@types/bun": "^1.4.5",
         "turbo": "^2.11.11",
         "typescript": "6.0.3",
         "vitest": "^5.1.0",
@@ -38,7 +39,6 @@
       "dependencies": {
         "@effect/platform-bun": "4.2.0",
         "@effect/sql-sqlite-bun": "4.2.0",
-        "@repo/domain": "workspace:*",
         "drizzle-orm": "^1.0.0-rc.6",
         "effect": "4.2.0",
       },
