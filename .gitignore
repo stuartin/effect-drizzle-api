@@ -36,4 +36,4 @@ result-*
 .direnv/
 
 # db
-data/*
+packages/db/data.db

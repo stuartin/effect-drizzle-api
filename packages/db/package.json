@@ -7,24 +7,28 @@
     "type-check": "tsc --noEmit",
     "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo",
     "db:migrate": "bun run scripts/migrate.ts",
-    "db:health": "bun run scripts/health.ts"
+    "db:health": "bun run scripts/health.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push"
   },
   "dependencies": {
-    "effect": "4.2.0",
     "@effect/platform-bun": "4.2.0",
     "@effect/sql-sqlite-bun": "4.2.0",
-    "@repo/domain": "workspace:*"
+    "@repo/domain": "workspace:*",
+    "drizzle-orm": "^1.0.0-rc.6",
+    "effect": "4.2.0"
   },
   "devDependencies": {
-    "@repo/config-typescript": "workspace:*",
-    "vitest": "^5.1.0",
+    "@effect/sql-pg": "4.2.0",
     "@effect/sql-sqlite-node": "4.2.0",
-    "@effect/sql-pg": "4.2.0"
+    "@repo/config-typescript": "workspace:*",
+    "@types/bun": "^1.4.5",
+    "drizzle-kit": "^1.0.0-rc.6",
+    "vitest": "^5.1.0"
   },
   "exports": {
-    "./Database": "./src/Database.ts",
-    "./HealthCheck": "./src/HealthCheck.ts",
-    "./Migrations": "./src/Migrations.ts",
+    "./utils": "./src/utils.ts",
+    "./database": "./src/database.ts",
     "./TodoRepository": "./src/TodoRepository.ts"
   }
 }

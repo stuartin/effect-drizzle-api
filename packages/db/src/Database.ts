@@ -1,33 +1,17 @@
-import { BunFileSystem, BunPath } from "@effect/platform-bun";
 import { SqliteClient } from "@effect/sql-sqlite-bun";
-import { Effect, FileSystem, Layer, Path, String } from "effect";
-import { makeDatabaseConfig } from "./RuntimePaths";
+import { DBConfig } from "@repo/domain/AppConfig";
+import * as SqliteDrizzle from "drizzle-orm/effect-sqlite-bun";
+import { Config, Effect } from "effect";
+import { relations } from "./relations";
 
-export const DatabaseConfig = makeDatabaseConfig(
-  new URL(import.meta.url),
-  "packages/db",
-  Layer.mergeAll(BunFileSystem.layer, BunPath.layer),
+const SqliteClientLayer = SqliteClient.layerConfig(
+  DBConfig.pipe(
+    Config.map(({ url }) => ({
+      filename: url,
+    })),
+  ),
 );
 
-const ensureDatabaseDirectory = Effect.fnUntraced(function* (filename: string) {
-  const fs = yield* FileSystem.FileSystem;
-  const path = yield* Path.Path;
-  const directory = path.dirname(filename);
-
-  if (directory !== "." && directory !== "") {
-    yield* fs.makeDirectory(directory, { recursive: true });
-  }
-});
-
-export const SqliteLayer = Layer.unwrap(
-  Effect.gen(function* () {
-    const config = yield* DatabaseConfig;
-    yield* ensureDatabaseDirectory(config.filename);
-
-    return SqliteClient.layer({
-      filename: config.filename,
-      transformQueryNames: String.camelToSnake,
-      transformResultNames: String.snakeToCamel,
-    });
-  }),
-).pipe(Layer.provide([BunFileSystem.layer, BunPath.layer]));
+export const DB = SqliteDrizzle.makeWithDefaults({
+  relations,
+}).pipe(Effect.provide(SqliteClientLayer));
