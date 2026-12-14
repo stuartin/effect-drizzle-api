@@ -27,8 +27,7 @@
     "vitest": "^5.1.0"
   },
   "exports": {
-    "./utils": "./src/utils.ts",
-    "./database": "./src/database.ts",
-    "./TodoRepository": "./src/TodoRepository.ts"
+    "./errors": "./src/errors.ts",
+    "./TodoRepository": "./src/todos/TodoRepository.ts"
   }
 }

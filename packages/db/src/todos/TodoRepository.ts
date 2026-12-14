@@ -6,7 +6,7 @@ import {
 } from "drizzle-orm/effect-schema";
 import { Context, Effect, Layer } from "effect";
 import { DB } from "../database";
-import { NotFoundError } from "../errors";
+import { DBNotFoundError } from "../errors";
 import { todos } from "../schema";
 import type { Repository } from "../types";
 import { itemOrDBError } from "../utils";
@@ -37,7 +37,7 @@ export class TodoRepository extends Context.Service<
           });
 
           if (!item) {
-            return yield* new NotFoundError({ id });
+            return yield* new DBNotFoundError({ id });
           }
 
           return item;

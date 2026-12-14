@@ -1,6 +1,6 @@
 import { Schema } from "effect";
 
-export class NotFoundError extends Schema.TaggedError<NotFoundError>()(
+export class DBNotFoundError extends Schema.TaggedError<DBNotFoundError>()(
   "NotFoundError",
   { id: Schema.Int },
 ) {}
