@@ -16,7 +16,8 @@
     "format:check": "biome check",
     "lint": "biome lint",
     "test": "turbo run test",
-    "prepare": "effect-language-service patch"
+    "prepare": "effect-language-service patch",
+    "db:migrate": "bun run --filter '@repo/db' db:migrate"
   },
   "devDependencies": {
     "turbo": "^2.11.11",
@@ -29,6 +30,9 @@
     "node": ">=24"
   },
   "workspaces": [
-    "packages/config-typescript"
+    "apps/api",
+    "packages/config-typescript",
+    "packages/db",
+    "packages/domain"
   ]
 }

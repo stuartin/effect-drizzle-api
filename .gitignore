@@ -34,3 +34,6 @@ test-results
 result
 result-*
 .direnv/
+
+# db
+data/*
