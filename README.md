@@ -119,14 +119,3 @@ To add a resource alongside Todos:
 
 - [Project guides](.docs/README.md): workspace commands and feature guides
 - [Effect guidance](.docs/agents/effect-guidance.md): version-matched Effect APIs and conventions. Read it before changing Effect code.
-
-<details>
-<summary>Initial scaffold</summary>
-
-This project was first generated with [Stack Effect](https://stack-effect.lloydrichards.dev) under the name `tfc-effect-2`. The workspace `package.json` still uses that name. The original SQLite storage was later replaced with Drizzle. The command below records the original selection only:
-
-```sh
-bunx stack-effect@latest create tfc-effect-2 --target workspace/tfc-effect-2:workspace-agents-md,workspace-quality-biome,workspace-server-http-api-docs-effect-apis,workspace-server-http-api-effect-apis,workspace-sqlite-guide --target package-db/db:package-db-sqlite,package-db-todo-repository --target package/domain:domain-api-contracts,domain-todo-contracts,domain-todo-http-contracts --target server/api:server-http-api,server-http-api-docs,server-http-api-todos,server-todo-persistence --typescript 6 --monorepo turbo --lint biome --format biome --no-git --yes
-```
-
-</details>
