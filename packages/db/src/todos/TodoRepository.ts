@@ -8,12 +8,18 @@ import { Context, Effect, Layer } from "effect";
 import { DB } from "../database";
 import { DBNotFoundError } from "../errors";
 import { todos } from "../schema";
-import type { Repository } from "../types";
+import { DBID, type Repository } from "../types";
 import { itemOrDBError } from "../utils";
 
-export const SelectTodos = createSelectSchema(todos);
-export const InsertTodos = createInsertSchema(todos);
-export const UpdateTodos = createUpdateSchema(todos);
+export const SelectTodos = createSelectSchema(todos, {
+  id: DBID,
+});
+export const InsertTodos = createInsertSchema(todos, {
+  id: DBID,
+});
+export const UpdateTodos = createUpdateSchema(todos, {
+  id: DBID,
+});
 
 export class TodoRepository extends Context.Service<
   TodoRepository,
@@ -43,25 +49,7 @@ export class TodoRepository extends Context.Service<
           return item;
         }),
         list: Effect.fn("TodoRepository.list")(function* () {
-          const items = yield* db.query.todos.findMany().pipe(
-            Effect.catchTag("EffectDrizzleQueryError", (err) => {
-              console.log(JSON.stringify(err.cause));
-              return Effect.succeed([]);
-            }),
-          );
-
-          // const items = yield* db
-          //   .select()
-          //   .from(todos)
-          //   .pipe(
-          //     Effect.catchTag("EffectDrizzleQueryError", (err) => {
-          //       console.log(JSON.stringify(err.cause));
-          //       return Effect.fail(err);
-          //     }),
-          //   );
-
-          yield* Effect.log({ items });
-
+          const items = yield* db.query.todos.findMany();
           return items;
         }),
         create: Effect.fn("TodoRepository.create")(function* (item) {

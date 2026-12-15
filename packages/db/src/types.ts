@@ -2,7 +2,7 @@ import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
 import { type Effect, Schema } from "effect";
 import type { DBError, DBNotFoundError } from "./errors";
 
-export const DBID = Schema.Int;
+export const DBID = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1));
 export type DBID = typeof DBID.Type;
 
 export type Repository<Select, Insert, Update> = {

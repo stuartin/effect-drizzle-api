@@ -1,6 +1,11 @@
 import { DBID } from "@repo/db/types";
 import { Schema } from "effect";
-import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema } from "effect/http-api";
+import {
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+  OpenApi,
+} from "effect/http-api";
 import { ApiError, ApiNotFoundError, ApiQueryError } from "../errors";
 import { InsertTodos, Todo, UpdateTodos } from "./Todos";
 
@@ -10,34 +15,36 @@ export class TodoGroup extends HttpApiGroup.make("todos")
       params: { id: DBID },
       success: Todo,
       error: [ApiNotFoundError, ApiQueryError],
-    }),
+    }).annotate(OpenApi.Description, "Get a todo"),
   )
   .add(
     HttpApiEndpoint.get("list", "/", {
       success: Schema.Array(Todo),
       error: ApiQueryError,
-    }),
+    }).annotate(OpenApi.Description, "List all todos"),
   )
   .add(
     HttpApiEndpoint.post("create", "/", {
       payload: InsertTodos,
       success: Todo.pipe(HttpApiSchema.status(201)),
       error: [ApiError, ApiQueryError],
-    }),
+    }).annotate(OpenApi.Description, "Create a todo"),
   )
   .add(
-    HttpApiEndpoint.put("update", "/:id", {
+    HttpApiEndpoint.patch("update", "/:id", {
       params: { id: DBID },
       payload: UpdateTodos,
       success: Todo,
       error: [ApiNotFoundError, ApiError, ApiQueryError],
-    }),
+    }).annotate(OpenApi.Description, "Update a todo"),
   )
   .add(
     HttpApiEndpoint.delete("delete", "/:id", {
       params: { id: DBID },
       success: HttpApiSchema.NoContent,
       error: [ApiQueryError],
-    }),
+    }).annotate(OpenApi.Description, "Delete a todo"),
   )
-  .prefix("/todos") {}
+  .prefix("/todos")
+  .annotate(OpenApi.Title, "Todos")
+  .annotate(OpenApi.Description, "Todo operations") {}
