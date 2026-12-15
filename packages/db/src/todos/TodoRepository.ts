@@ -72,7 +72,11 @@ export class TodoRepository extends Context.Service<
           return newItem;
         }),
         delete: Effect.fn("TodoRepository.delete")(function* (id) {
-          yield* db.delete(todos).where(eq(todos.id, id));
+          yield* db
+            .delete(todos)
+            .where(eq(todos.id, id))
+            .returning({ id: todos.id })
+            .pipe((effect) => itemOrNotFoundError(id, effect));
         }),
       });
     }),

@@ -13,7 +13,7 @@ For local experiments, keep a `scratchpad.ts` at the package root. If a module a
 For Bun or Node projects, select **Publishable Library** to add a build that emits JavaScript and TypeScript declarations and a pack script that creates an npm tarball.
 
 `@repo/domain/Api` defines the base HTTP API. Update its server handlers and clients together when contracts change.
-`@repo/domain/Todo` defines todo schemas, identifiers, inputs, and errors.
-`@repo/domain/TodoApi` defines the typed todo HTTP endpoints.
+`@repo/domain/Todos` defines the Todo schemas derived from `@repo/db`, with API annotations.
+`@repo/domain/TodosApi` defines the typed todo HTTP endpoints.
 
 Run `bun run type-check` from this directory to check TypeScript. This package has no separate development server.

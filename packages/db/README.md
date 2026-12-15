@@ -8,7 +8,7 @@ See the [project README](../../README.md) for installation and workspace command
 
 | Import                    | Contents                                                                                |
 | ------------------------- | --------------------------------------------------------------------------------------- |
-| `@repo/db`                | `DB` service: a Drizzle client over `@effect/sql-sqlite-node`, plus `DB.layer`          |
+| `@repo/db`                | `DB` service: a Drizzle client over `@effect/sql-sqlite-bun`, plus `DB.layer`           |
 | `@repo/db/TodoRepository` | `TodoRepository` service and layer; `SelectTodos`, `InsertTodos`, `UpdateTodos` schemas |
 | `@repo/db/types`          | `DBID` schema and the generic `Repository<Select, Insert, Update>` type                 |
 | `@repo/db/errors`         | `DBNotFoundError`, `DBError`, and Drizzle's `EffectDrizzleQueryError`                   |
@@ -23,7 +23,7 @@ TodoRepository.layer.pipe(Layer.provide(DB.layer));
 
 ## Database
 
-`DB_URL` sets the SQLite file path. It is resolved from the process working directory and defaults to `./data.db`. `drizzle.config.ts` reads the same setting.
+`DB_URL` sets the SQLite file path. It defaults to `packages/db/data.db`, resolved from this package rather than the working directory, so the API and drizzle-kit share one file. A relative `DB_URL` resolves from the process working directory. `DBConfig` needs the Effect `Path` service; `DB.layer` and `drizzle.config.ts` provide `BunPath.layer`.
 
 Run from this directory:
 

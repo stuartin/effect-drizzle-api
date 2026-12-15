@@ -12,5 +12,5 @@ export const todos = snakeCase.table("todos", {
   updatedAt: integer({ mode: "timestamp_ms" })
     .notNull()
     .default(sql`(unixepoch('subsec') * 1000)`)
-    .$onUpdate(() => new Date()),
+    .$onUpdate(() => sql`(unixepoch('subsec') * 1000)`),
 });

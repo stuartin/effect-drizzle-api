@@ -43,14 +43,14 @@ bun run dev
 
 The server listens on `http://localhost:9000`:
 
-| Path                | Description                     |
-| ------------------- | ------------------------------- |
-| `GET /docs`         | Scalar API reference (OpenAPI)  |
-| `GET /todos`        | List all todos                  |
-| `GET /todos/:id`    | Get a todo (404 if missing)     |
-| `POST /todos`       | Create a todo (`201`)           |
-| `PATCH /todos/:id`  | Update a todo's title or status |
-| `DELETE /todos/:id` | Delete a todo (`204`)           |
+| Path                | Description                           |
+| ------------------- | ------------------------------------- |
+| `GET /docs`         | Scalar API reference (OpenAPI)        |
+| `GET /todos`        | List all todos                        |
+| `GET /todos/:id`    | Get a todo (404 if missing)           |
+| `POST /todos`       | Create a todo (`201`)                 |
+| `PATCH /todos/:id`  | Update a todo's title or status       |
+| `DELETE /todos/:id` | Delete a todo (`204`, 404 if missing) |
 
 ```sh
 curl -X POST http://localhost:9000/todos \
@@ -73,15 +73,15 @@ Each workspace README covers its own configuration and commands.
 
 The API reads its settings from `apps/api/.env`. Bun loads that file from the working directory, so run the app from `apps/api`.
 
-| Variable                 | Default                                  | Purpose                                         |
-| ------------------------ | ---------------------------------------- | ----------------------------------------------- |
-| `SERVER_PORT`            | `9000`                                   | HTTP port                                       |
-| `SERVER_HOST`            | `localhost`                              | Bind address                                    |
-| `SERVER_IDLE_TIMEOUT`    | `120`                                    | Idle connection timeout in seconds              |
-| `SERVER_ALLOWED_ORIGINS` | `http://localhost:3000`                  | Comma-separated browser origins allowed by CORS |
-| `DB_URL`                 | `./data.db` (from the working directory) | Path to the SQLite database file                |
+| Variable                 | Default                 | Purpose                                         |
+| ------------------------ | ----------------------- | ----------------------------------------------- |
+| `SERVER_PORT`            | `9000`                  | HTTP port                                       |
+| `SERVER_HOST`            | `localhost`             | Bind address                                    |
+| `SERVER_IDLE_TIMEOUT`    | `120`                   | Idle connection timeout in seconds              |
+| `SERVER_ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated browser origins allowed by CORS |
+| `DB_URL`                 | `packages/db/data.db`   | Path to the SQLite database file                |
 
-`DB_URL` is resolved from the process working directory. The example `.env` sets it to `../../packages/db/data.db`, so the API and drizzle-kit share one database file.
+If `DB_URL` is not set, the API and drizzle-kit both use `packages/db/data.db`, whatever the working directory. A relative `DB_URL` resolves from the process working directory.
 
 ## Commands
 

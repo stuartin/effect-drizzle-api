@@ -42,7 +42,7 @@ export class TodoGroup extends HttpApiGroup.make("todos")
     HttpApiEndpoint.delete("delete", "/:id", {
       params: { id: DBID },
       success: HttpApiSchema.NoContent,
-      error: [ApiQueryError],
+      error: [ApiNotFoundError, ApiQueryError],
     }).annotate(OpenApi.Description, "Delete a todo"),
   )
   .prefix("/todos")

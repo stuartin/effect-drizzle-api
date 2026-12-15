@@ -1,15 +1,13 @@
+import * as BunPath from "@effect/platform-bun/BunPath";
 import { SqliteClient } from "@effect/sql-sqlite-bun";
 import * as SqliteDrizzle from "drizzle-orm/effect-sqlite-bun";
-import { Config, Context, type Effect, Layer } from "effect";
+import { Context, Effect, Layer } from "effect";
 import { DBConfig } from "./config";
 import { relations } from "./relations";
 
-const SqliteClientLayer = SqliteClient.layerConfig(
-  DBConfig.pipe(
-    Config.map(({ url }) => ({
-      filename: url,
-    })),
-  ),
+const SqliteClientLayer = DBConfig.pipe(
+  Effect.map(({ url }) => SqliteClient.layer({ filename: url })),
+  Layer.unwrap,
 );
 
 const makeDb = SqliteDrizzle.makeWithDefaults({ relations });
@@ -19,5 +17,6 @@ export class DB extends Context.Service<DB, Effect.Success<typeof makeDb>>()(
 ) {
   static readonly layer = Layer.effect(this, makeDb).pipe(
     Layer.provide(SqliteClientLayer),
+    Layer.provide(BunPath.layer),
   );
 }

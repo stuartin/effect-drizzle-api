@@ -20,7 +20,6 @@
         "@effect/platform-bun": "4.2.0",
         "@repo/db": "workspace:*",
         "@repo/domain": "workspace:*",
-        "@yielded/auth": "^0.1.0-beta.50",
         "effect": "4.2.0",
       },
       "devDependencies": {
@@ -53,8 +52,7 @@
       "name": "@repo/domain",
       "version": "0.0.0",
       "dependencies": {
-        "@repo/db": "workspace:",
-        "@yielded/auth": "^0.1.0-beta.50",
+        "@repo/db": "workspace:*",
         "effect": "4.2.0",
       },
       "devDependencies": {
@@ -172,10 +170,6 @@
     "@vitest/mocker": ["@vitest/mocker@5.1.2", "", { "dependencies": { "@jridgewell/trace-mapping": "0.3.31", "@vitest/spy": "5.1.2", "estree-walker": "^3.0.3", "magic-string": "^1.4.5" }, "peerDependencies": { "msw": "^2.4.9 || ^3.0.0", "vite": "^6.0.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["msw", "vite"] }, "sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ=="],
 
     "@vitest/spy": ["@vitest/spy@5.1.2", "", {}, "sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA=="],
-
-    "@yielded/auth": ["@yielded/auth@0.1.0-beta.50", "", { "dependencies": { "@yielded/oauth": "0.1.0-beta.50" }, "peerDependencies": { "effect": "^4.1.4" } }, "sha512-koEWVJ1sy1SFmSyed5ffoOLu8U3SrANr8QJyszUW/ZbwWnnX1QS6IrUquORcBTREAY4sUAuzGyGQTvuz3ucRaA=="],
-
-    "@yielded/oauth": ["@yielded/oauth@0.1.0-beta.50", "", { "peerDependencies": { "effect": "^4.1.4" } }, "sha512-hWfDGul5ZXhCi8tmLXJpvs/o27UrLIiC/VShi37eOgS2qYQ7ir3JyqhMNAUcDGUHHmVQsAcMsqAPKXWPTjC/pw=="],
 
     "assertion-error": ["assertion-error@2.0.1", "", {}, "sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA=="],
 

@@ -21,13 +21,13 @@ The server does not create the database or run migrations at startup.
 
 Bun loads `.env` from this directory at startup.
 
-| Variable                 | Default                 | Purpose                                          |
-| ------------------------ | ----------------------- | ------------------------------------------------ |
-| `SERVER_PORT`            | `9000`                  | HTTP port                                        |
-| `SERVER_HOST`            | `localhost`             | Bind address                                     |
-| `SERVER_IDLE_TIMEOUT`    | `120`                   | Idle connection timeout in seconds               |
-| `SERVER_ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated browser origins allowed by CORS  |
-| `DB_URL`                 | `./data.db`             | SQLite file, resolved from the working directory |
+| Variable                 | Default                 | Purpose                                                           |
+| ------------------------ | ----------------------- | ----------------------------------------------------------------- |
+| `SERVER_PORT`            | `9000`                  | HTTP port                                                         |
+| `SERVER_HOST`            | `localhost`             | Bind address                                                      |
+| `SERVER_IDLE_TIMEOUT`    | `120`                   | Idle connection timeout in seconds                                |
+| `SERVER_ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated browser origins allowed by CORS                   |
+| `DB_URL`                 | `packages/db/data.db`   | SQLite file; a relative value resolves from the working directory |
 
 Server settings are defined in `src/config.ts`. `DB_URL` is read by `@repo/db`.
 

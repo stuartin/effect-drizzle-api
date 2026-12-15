@@ -1,14 +1,13 @@
+import * as BunPath from "@effect/platform-bun/BunPath";
 import { defineConfig } from "drizzle-kit";
-import { Config, Effect } from "effect";
+import { Effect } from "effect";
 import { DBConfig } from "./src/config";
 
-const dbUrl = Effect.runSync(DBConfig.pipe(Config.map(({ url }) => url)));
+const { url } = Effect.runSync(DBConfig.pipe(Effect.provide(BunPath.layer)));
 
 export default defineConfig({
   dialect: "sqlite",
   schema: "./src/schema.ts",
   out: "./drizzle",
-  dbCredentials: {
-    url: dbUrl,
-  },
+  dbCredentials: { url },
 });

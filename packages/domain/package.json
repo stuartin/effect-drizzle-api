@@ -8,7 +8,6 @@
     "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo"
   },
   "dependencies": {
-    "@yielded/auth": "^0.1.0-beta.50",
     "effect": "4.2.0",
     "@repo/db": "workspace:*"
   },
@@ -18,7 +17,7 @@
   },
   "exports": {
     "./Api": "./src/Api.ts",
-    "./Todo": "./src/todos/Todo.ts",
-    "./TodoApi": "./src/todos/TodoApi.ts"
+    "./Todos": "./src/todos/Todos.ts",
+    "./TodosApi": "./src/todos/TodosApi.ts"
   }
 }
