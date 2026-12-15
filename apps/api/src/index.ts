@@ -1,12 +1,20 @@
 import { BunHttpServer, BunRuntime } from "@effect/platform-bun";
+import { DB } from "@repo/db";
+import { Api } from "@repo/domain/Api";
 import { Array as Arr, Effect, Layer, String as Str } from "effect";
 import { HttpRouter, HttpServer } from "effect/http";
-import { ApiDocsRoutes } from "./api/Docs";
-import { TodoRoutes } from "./api/Todo";
+import { HttpApiBuilder } from "effect/http-api";
+import { DocsLayer } from "./api/Docs";
+import { TodosLayer } from "./api/Todos";
 import { ServerConfig } from "./config";
 
+const ApiLayers = HttpApiBuilder.layer(Api).pipe(
+  Layer.provide(TodosLayer),
+  Layer.provide(DB.layer),
+);
+
 // NOTE: Modules append additional routers through Layer.mergeAll.
-const AllRoutes = Layer.mergeAll(ApiDocsRoutes, TodoRoutes);
+const AllRoutesLayers = Layer.mergeAll(DocsLayer, ApiLayers);
 
 // NOTE: Modules append additional server layers through Layer.mergeAll.
 const ServerLayers = Layer.mergeAll(BunHttpServer.layerConfig(ServerConfig));
@@ -22,7 +30,7 @@ const main = Effect.gen(function* () {
     Effect.annotateLogs({ allowedOrigins }),
   );
 
-  const CorsRouters = AllRoutes.pipe(
+  const CorsRouters = AllRoutesLayers.pipe(
     Layer.provide(
       HttpRouter.cors({
         allowedOrigins,

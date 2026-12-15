@@ -2,7 +2,7 @@ import { DBID } from "@repo/db/types";
 import { Schema } from "effect";
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema } from "effect/http-api";
 import { ApiError, ApiNotFoundError, ApiQueryError } from "../errors";
-import { InsertTodos, Todo, UpdateTodos } from "./Todo";
+import { InsertTodos, Todo, UpdateTodos } from "./Todos";
 
 export class TodoGroup extends HttpApiGroup.make("todos")
   .add(

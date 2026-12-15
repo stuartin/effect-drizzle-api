@@ -43,7 +43,25 @@ export class TodoRepository extends Context.Service<
           return item;
         }),
         list: Effect.fn("TodoRepository.list")(function* () {
-          const items = yield* db.query.todos.findMany();
+          const items = yield* db.query.todos.findMany().pipe(
+            Effect.catchTag("EffectDrizzleQueryError", (err) => {
+              console.log(JSON.stringify(err.cause));
+              return Effect.succeed([]);
+            }),
+          );
+
+          // const items = yield* db
+          //   .select()
+          //   .from(todos)
+          //   .pipe(
+          //     Effect.catchTag("EffectDrizzleQueryError", (err) => {
+          //       console.log(JSON.stringify(err.cause));
+          //       return Effect.fail(err);
+          //     }),
+          //   );
+
+          yield* Effect.log({ items });
+
           return items;
         }),
         create: Effect.fn("TodoRepository.create")(function* (item) {

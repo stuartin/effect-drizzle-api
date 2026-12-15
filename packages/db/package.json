@@ -13,19 +13,19 @@
   },
   "dependencies": {
     "@effect/platform-bun": "4.2.0",
-    "@effect/sql-sqlite-bun": "4.2.0",
+    "@effect/sql-sqlite-bun": "^4.2.1",
+    "@effect/sql-sqlite-node": "^4.2.1",
     "drizzle-orm": "^1.0.0-rc.6",
     "effect": "4.2.0"
   },
   "devDependencies": {
-    "@effect/sql-pg": "4.2.0",
-    "@effect/sql-sqlite-node": "4.2.0",
     "@repo/config-typescript": "workspace:*",
     "@types/bun": "^1.4.5",
     "drizzle-kit": "^1.0.0-rc.6",
     "vitest": "^5.1.0"
   },
   "exports": {
+    ".": "./src/database.ts",
     "./types": "./src/types.ts",
     "./errors": "./src/errors.ts",
     "./TodoRepository": "./src/todos/TodoRepository.ts"
