@@ -4,21 +4,21 @@ import {
   createSelectSchema,
   createUpdateSchema,
 } from "drizzle-orm/effect-schema";
-import { Context, Effect, Layer } from "effect";
+import { Context, Effect, Layer, Schema } from "effect";
 import { DB } from "../database";
 import { DBNotFoundError } from "../errors";
 import { todos } from "../schema";
 import { DBID, type Repository } from "../types";
-import { itemOrDBError } from "../utils";
+import { itemOrDBError, itemOrNotFoundError } from "../utils";
 
 export const SelectTodos = createSelectSchema(todos, {
   id: DBID,
 });
 export const InsertTodos = createInsertSchema(todos, {
-  id: DBID,
+  id: DBID.pipe(Schema.optionalKey),
 });
 export const UpdateTodos = createUpdateSchema(todos, {
-  id: DBID,
+  id: DBID.pipe(Schema.optionalKey),
 });
 
 export class TodoRepository extends Context.Service<
@@ -67,7 +67,7 @@ export class TodoRepository extends Context.Service<
             .set(item)
             .where(eq(todos.id, id))
             .returning()
-            .pipe(itemOrDBError);
+            .pipe((effect) => itemOrNotFoundError(id, effect));
 
           return newItem;
         }),

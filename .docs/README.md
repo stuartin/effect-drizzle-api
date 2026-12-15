@@ -22,4 +22,3 @@ Run commands from the project root unless noted. For package-specific commands, 
 Run `rg --files .docs` from the workspace root to find project guides. You can edit the link labels and descriptions. Keep the Guides heading and link destinations so `stack-effect add` can find the entries.
 
 - [Testing](agents/testing.md) — Set up and run Vitest tests in a package.
-- [Database](development/database.md) — Run migrations and check your database connection.

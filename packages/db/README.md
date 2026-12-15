@@ -1,32 +1,35 @@
 # @repo/db
 
-Shared Effect package for workspace consumers.
+Drizzle ORM on SQLite, exposed as Effect services.
 
 See the [project README](../../README.md) for installation and workspace commands.
 
-## Use and extend
+## Exports
 
-Put each public API in a named file such as `src/X.ts`. Keep its schemas, types, typed errors, and usage examples with the API. If the implementation grows, put private code in `src/internal/x.ts`. Add an export such as `"./X": "./src/X.ts"` to `package.json` so workspace consumers can import the module by subpath.
+| Import                    | Contents                                                                                |
+| ------------------------- | --------------------------------------------------------------------------------------- |
+| `@repo/db`                | `DB` service: a Drizzle client over `@effect/sql-sqlite-node`, plus `DB.layer`          |
+| `@repo/db/TodoRepository` | `TodoRepository` service and layer; `SelectTodos`, `InsertTodos`, `UpdateTodos` schemas |
+| `@repo/db/types`          | `DBID` schema and the generic `Repository<Select, Insert, Update>` type                 |
+| `@repo/db/errors`         | `DBNotFoundError`, `DBError`, and Drizzle's `EffectDrizzleQueryError`                   |
 
-For local experiments, keep a `scratchpad.ts` at the package root. If a module adds a `scratch` script, run `bun run scratch` from this directory.
+`src/schema.ts` defines the tables. `src/relations.ts` registers them for the relational query API (`db.query.*`). `drizzle-orm/effect-schema` derives the repository schemas from the tables, and `@repo/domain` builds the HTTP contracts from those.
 
-For Bun or Node projects, select **Publishable Library** to add a build that emits JavaScript and TypeScript declarations and a pack script that creates an npm tarball.
+Consumers provide `DB.layer` under the repository layer:
 
-## SQLite storage
+```ts
+TodoRepository.layer.pipe(Layer.provide(DB.layer));
+```
+
+## Database
+
+`DB_URL` sets the SQLite file path. It is resolved from the process working directory and defaults to `./data.db`. `drizzle.config.ts` reads the same setting.
 
 Run from this directory:
 
-```sh
-bun run db:migrate
-bun run db:health
-```
+| Command               | Purpose                                                 |
+| --------------------- | ------------------------------------------------------- |
+| `bun run db:push`     | Apply `src/schema.ts` directly to the database          |
+| `bun run db:generate` | Write a SQL migration for schema changes to `./drizzle` |
 
-SQLite stores data in `data/<package-path>/app.sqlite` under the project root. The default `packages/db` target uses `data/app.sqlite`. Migrations live in `packages/db/src/migrations`. Defaults resolve from the nearest `stack.effect.json` above the module, independently of the working directory.
-
-`DATABASE_FILE` overrides the database path; explicit relative paths use the process working directory. `MIGRATIONS_DIRECTORY` overrides the migration directory and must be absolute.
-
-The health command and API startup apply pending migrations. For deployment, preserve the project marker and migration assets, or set absolute paths to both resources.
-
-Use `TodoRepository.layer` for Todo persistence. The consuming app provides the database and secure random Layers.
-
-Run `bun run type-check` from this directory to check TypeScript. This package has no separate development server.
+Run `bun run type-check` from this directory to check TypeScript. This package has no development server.

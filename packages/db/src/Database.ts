@@ -1,5 +1,5 @@
-import { SqliteClient } from "@effect/sql-sqlite-node";
-import * as SqliteDrizzle from "drizzle-orm/effect-sqlite-node";
+import { SqliteClient } from "@effect/sql-sqlite-bun";
+import * as SqliteDrizzle from "drizzle-orm/effect-sqlite-bun";
 import { Config, Context, type Effect, Layer } from "effect";
 import { DBConfig } from "./config";
 import { relations } from "./relations";

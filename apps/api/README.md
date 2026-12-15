@@ -1,32 +1,43 @@
 # server-api
 
-Effect HTTP server using shared contracts from `@repo/domain`.
+Effect HTTP server for the Todo API. It implements the contracts from `@repo/domain` and stores data through `@repo/db`.
 
-See the [project README](../../README.md) for installation and workspace commands. Run from this directory:
+See the [project README](../../README.md) for installation and workspace commands.
+
+## Run
+
+Create the database first (`bun run db:push` in `packages/db`). Then run from this directory:
 
 ```sh
-bun run dev:watch
+cp .env.example .env
+bun run dev
 ```
 
-The server listens at `http://localhost:9000`.
+The server listens on `http://localhost:9000`. The API reference is at `/docs`, and the Todo endpoints are under `/todos`.
+
+The server does not create the database or run migrations at startup.
 
 ## Configuration
 
-Copy [.env.example](.env.example) to `.env` in this directory and edit the settings your modules use. The development commands load it at startup.
+Bun loads `.env` from this directory at startup.
 
-| Variable          | Default                 | Purpose                                         |
-| ----------------- | ----------------------- | ----------------------------------------------- |
-| `PORT`            | `9000`                  | HTTP port                                       |
-| `HOST`            | `0.0.0.0`               | Bind address                                    |
-| `ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated browser origins allowed by CORS |
+| Variable                 | Default                 | Purpose                                          |
+| ------------------------ | ----------------------- | ------------------------------------------------ |
+| `SERVER_PORT`            | `9000`                  | HTTP port                                        |
+| `SERVER_HOST`            | `localhost`             | Bind address                                     |
+| `SERVER_IDLE_TIMEOUT`    | `120`                   | Idle connection timeout in seconds               |
+| `SERVER_ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated browser origins allowed by CORS  |
+| `DB_URL`                 | `./data.db`             | SQLite file, resolved from the working directory |
 
-If you change the API address, update the web client's `VITE_SERVER_URL` too.
-
-Todo endpoints live under `/todos/`.
-The server stores Todos in `@repo/db` and applies pending migrations at startup. See the README in that package for storage setup.
+Server settings are defined in `src/config.ts`. `DB_URL` is read by `@repo/db`.
 
 ## Edit the server
 
-`src/index.ts` composes routers and service layers. Shared schemas and contracts live in `packages/domain` at the project root.
+| File               | Purpose                                            |
+| ------------------ | -------------------------------------------------- |
+| `src/index.ts`     | Composes the API, docs, CORS and Bun server layers |
+| `src/api/Todos.ts` | Todo handlers that delegate to `TodoRepository`    |
+| `src/api/Docs.ts`  | Scalar docs at `/docs`                             |
+| `src/config.ts`    | Server configuration                               |
 
-Run `bun run build` to build the server or `bun run type-check` to check TypeScript.
+Run `bun run build` to bundle the server to `dist/`, or `bun run type-check` to check TypeScript.

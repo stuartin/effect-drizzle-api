@@ -1,9 +1,0 @@
-{
-  "extends": "@repo/config-typescript/base.json",
-  "compilerOptions": {
-    "noEmit": true,
-    "lib": ["ES2023", "DOM"],
-    "types": ["node"]
-  },
-  "include": ["*.ts"]
-}

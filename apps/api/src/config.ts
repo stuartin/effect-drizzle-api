@@ -7,6 +7,6 @@ export const ServerConfig = Config.all({
     Config.withDefault(120),
   ),
   allowedOrigins: Config.String("SERVER_ALLOWED_ORIGINS").pipe(
-    Config.withDefault("http://localhost:3000,http://localhost:9000"),
+    Config.withDefault("http://localhost:3000"),
   ),
 });
