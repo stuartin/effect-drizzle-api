@@ -1,11 +1,11 @@
 {
-  "name": "server-api",
+  "name": "@repo/server",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "build": "bun build src/index.ts --outdir=dist --target=bun --minify",
-    "dev": "bun run src/index.ts",
+    "build": "rm -rf public && mkdir -p public && cp -R ../spa/dist/* public/ && bun build src/index.ts --outdir dist --target bun --minify",
+    "dev": "cd ../../ && bun --watch apps/server/src/index.ts",
     "type-check": "tsc --noEmit",
     "clean": "git clean -xdf .cache .turbo dist node_modules"
   },
@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@repo/config-typescript": "workspace:*",
+    "@repo/spa": "workspace:*",
     "@types/bun": "^1.4.4",
     "vitest": "^5.1.0"
   }

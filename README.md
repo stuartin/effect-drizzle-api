@@ -43,26 +43,47 @@ bun run dev
 
 The server listens on `http://localhost:9000`:
 
-| Path                | Description                           |
-| ------------------- | ------------------------------------- |
-| `GET /docs`         | Scalar API reference (OpenAPI)        |
-| `GET /todos`        | List all todos                        |
-| `GET /todos/:id`    | Get a todo (404 if missing)           |
-| `POST /todos`       | Create a todo (`201`)                 |
-| `PATCH /todos/:id`  | Update a todo's title or status       |
-| `DELETE /todos/:id` | Delete a todo (`204`, 404 if missing) |
+| Path                       | Description                           |
+| -------------------------- | ------------------------------------- |
+| `GET /api/v1`              | Scalar API reference (OpenAPI)        |
+| `GET /api/v1/todos`        | List all todos                        |
+| `GET /api/v1/todos/:id`    | Get a todo (404 if missing)           |
+| `POST /api/v1/todos`       | Create a todo (`201`)                 |
+| `PATCH /api/v1/todos/:id`  | Update a todo's title or status       |
+| `DELETE /api/v1/todos/:id` | Delete a todo (`204`, 404 if missing) |
+
+Every other path serves the SPA. In development, the Vite dev server proxies `/api` to this server.
 
 ```sh
-curl -X POST http://localhost:9000/todos \
+curl -X POST http://localhost:9000/api/v1/todos \
   -H 'Content-Type: application/json' \
   -d '{"title":"Write the README"}'
 ```
+
+## Run with Docker
+
+The production image serves the API, the docs and the built SPA from one Bun process on port 9000. From the project root:
+
+```sh
+docker compose up --build
+```
+
+Then open `http://localhost:9000`.
+
+| Service   | What it does                                                                  |
+| --------- | ----------------------------------------------------------------------------- |
+| `migrate` | Applies pending migrations from `packages/db/drizzle`, then exits             |
+| `server`  | Starts after `migrate` succeeds and serves the app with `DB_URL=/data/data.db` |
+
+The SQLite database, and its WAL files, live in the `db-data` named volume mounted at `/data`, so data survives container rebuilds. `migrate` runs `drizzle-kit migrate` on every `up` and skips migrations already applied, so run `bun run db:generate` in `packages/db` after a schema change and rebuild. Run `docker compose down -v` to delete the database.
+
+Keep host port 9000: the SPA calls the API at `http://localhost:9000`, the `SPA_ORIGIN` default in `apps/spa/src/lib/config.ts`.
 
 ## Workspaces
 
 | Workspace                                                | Responsibility                                                     |
 | -------------------------------------------------------- | ------------------------------------------------------------------ |
-| [apps/api](apps/api)                                     | Bun HTTP server: Todo handlers, CORS, Scalar docs at `/docs`       |
+| [apps/api](apps/api)                                     | Bun HTTP server: Todo handlers, CORS, Scalar docs at `/api/v1`     |
 | [packages/domain](packages/domain)                       | HTTP API contracts (`Api`, `TodoGroup`) and HTTP error mappings    |
 | [packages/db](packages/db)                               | Drizzle schema, `DB` service, `TodoRepository`, drizzle-kit config |
 | [packages/config-typescript](packages/config-typescript) | Shared `tsconfig` base                                             |

@@ -6,8 +6,9 @@
   "scripts": {
     "type-check": "tsc --noEmit",
     "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo",
+    "db:push": "drizzle-kit push",
     "db:generate": "drizzle-kit generate",
-    "db:push": "drizzle-kit push"
+    "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
     "@effect/platform-bun": "4.2.0",

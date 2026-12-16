@@ -1,6 +1,9 @@
 {
   "editor.formatOnSave": true,
+  "svelte.enable-ts-plugin": true,
   "editor.defaultFormatter": "biomejs.biome",
+  "workbench.browser.openLocalhostLinks": false,
+  "workbench.externalBrowser": "chrome",
   "editor.codeActionsOnSave": {
     "source.organizeImports.biome": "explicit"
   },

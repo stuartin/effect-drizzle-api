@@ -10,6 +10,7 @@ build
 .cache
 .turbo
 tsconfig.tsbuildinfo
+apps/server/public
 
 # env
 .env

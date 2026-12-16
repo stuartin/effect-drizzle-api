@@ -36,5 +36,28 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  // Required for full formatting and linting of .svelte files (Svelte 5+)
+  "html": {
+    // "enabled": true,
+    "experimentalFullSupportEnabled": true
+  },
+  // Optional: Disable rules that may trigger false positives across <script> and template boundaries
+  "overrides": [
+    {
+      "includes": ["**/*.svelte"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useConst": "off",
+            "useImportType": "off"
+          },
+          "correctness": {
+            "noUnusedVariables": "off",
+            "noUnusedImports": "off"
+          }
+        }
+      }
+    }
+  ]
 }

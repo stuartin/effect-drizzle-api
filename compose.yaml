@@ -1,0 +1,31 @@
+services:
+  # Applies pending migrations from packages/db/drizzle to the volume, then exits. The server waits for it.
+  migrate:
+    build:
+      context: .
+      target: migrate
+    environment:
+      DB_URL: /data/data.db
+    volumes:
+      - db-data:/data
+    restart: "no"
+
+  server:
+    build:
+      context: .
+      target: runtime
+    # The SPA calls the API at http://localhost:9000 (SPA_ORIGIN default), so keep host port 9000.
+    ports:
+      - "9000:9000"
+    environment:
+      DB_URL: /data/data.db
+      SERVER_ALLOWED_ORIGINS: ${SERVER_ALLOWED_ORIGINS:-http://localhost:9000}
+    volumes:
+      - db-data:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  db-data:

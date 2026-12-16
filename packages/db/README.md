@@ -31,5 +31,6 @@ Run from this directory:
 | --------------------- | ------------------------------------------------------- |
 | `bun run db:push`     | Apply `src/schema.ts` directly to the database          |
 | `bun run db:generate` | Write a SQL migration for schema changes to `./drizzle` |
+| `bun run db:migrate`  | Apply pending migrations from `./drizzle`               |
 
 Run `bun run type-check` from this directory to check TypeScript. This package has no development server.

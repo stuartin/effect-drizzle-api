@@ -31,7 +31,8 @@
     "node": ">=24"
   },
   "workspaces": [
-    "apps/api",
+    "apps/spa",
+    "apps/server",
     "packages/config-typescript",
     "packages/db",
     "packages/domain"
