@@ -3,7 +3,7 @@ import { FetchHttpClient } from "effect/http";
 import { AtomHttpApi } from "effect-atom-svelte";
 
 export class ApiClient extends AtomHttpApi.Service<ApiClient>()(
-  "demo/TodosHttp",
+  "@repo/spa/ApiClient",
   {
     api: Api,
     baseUrl: window.location.origin,

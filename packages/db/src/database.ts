@@ -9,9 +9,12 @@ const SqliteClientLayer = DBConfig.pipe(
   Effect.map(({ url }) => SqliteClient.layer({ filename: url })),
   Layer.unwrap,
 );
-export class DBService extends Context.Service<DBService>()("app/DB", {
-  make: SqliteDrizzle.makeWithDefaults({ relations }),
-}) {
+export class DBService extends Context.Service<DBService>()(
+  "@repo/db/DBService",
+  {
+    make: SqliteDrizzle.makeWithDefaults({ relations }),
+  },
+) {
   static readonly layer = Layer.effect(this, this.make).pipe(
     Layer.provide(SqliteClientLayer),
     Layer.provide(BunPath.layer),

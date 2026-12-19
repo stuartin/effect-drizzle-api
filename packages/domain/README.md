@@ -6,13 +6,13 @@ See the [project README](../../README.md) for installation and workspace command
 
 ## Exports
 
-| Import                         | Contents                                                                 |
-| ------------------------------ | ------------------------------------------------------------------------ |
-| `@repo/domain/api`             | `Api`, the full `HttpApi`, and `API_PREFIX` (`/api/v1`)                   |
-| `@repo/domain/errors`          | `DBNotFoundError`, `DBError`, `DBQueryError` and their HTTP mappings (`ApiNotFoundError`, `ApiError`, `ApiQueryError`) |
-| `@repo/domain/shared`          | `DBID`, the id schema                                                    |
-| `@repo/domain/todos`           | `Todo`, `TodoInsert`, `TodoUpdate` schemas and types                     |
-| `@repo/domain/todos/contract`  | `TodosGroup`, the Todo endpoints                                         |
+| Import                        | Contents                                                                                                             |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `@repo/domain/api`            | `Api`, the full `HttpApi`, and `API_PREFIX` (`/api/v1`)                                                              |
+| `@repo/domain/errors`         | `NotFoundError`, `DBError`, `DBQueryError` and their HTTP mappings (`ApiNotFoundError`, `ApiError`, `ApiQueryError`) |
+| `@repo/domain/shared`         | `EntityId`, the id schema                                                                                            |
+| `@repo/domain/todos`          | `Todo`, `TodoInsert`, `TodoUpdate` schemas and types                                                                 |
+| `@repo/domain/todos/contract` | `TodosGroup`, the Todo endpoints                                                                                     |
 
 ## Layout
 

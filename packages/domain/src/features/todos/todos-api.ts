@@ -6,13 +6,13 @@ import {
   OpenApi,
 } from "effect/http-api";
 import { ApiError, ApiNotFoundError, ApiQueryError } from "../../errors";
-import { DBID } from "../../shared";
+import { EntityId } from "../../shared";
 import { Todo, TodoInsert, TodoUpdate } from "./todos-schema";
 
 export class TodosGroup extends HttpApiGroup.make("todos")
   .add(
     HttpApiEndpoint.get("get", "/:id", {
-      params: { id: DBID },
+      params: { id: EntityId },
       success: Todo,
       error: [ApiNotFoundError, ApiQueryError],
     }).annotate(OpenApi.Description, "Get a todo"),
@@ -32,7 +32,7 @@ export class TodosGroup extends HttpApiGroup.make("todos")
   )
   .add(
     HttpApiEndpoint.patch("update", "/:id", {
-      params: { id: DBID },
+      params: { id: EntityId },
       payload: TodoUpdate,
       success: Todo,
       error: [ApiNotFoundError, ApiError, ApiQueryError],
@@ -40,7 +40,7 @@ export class TodosGroup extends HttpApiGroup.make("todos")
   )
   .add(
     HttpApiEndpoint.delete("delete", "/:id", {
-      params: { id: DBID },
+      params: { id: EntityId },
       success: HttpApiSchema.NoContent,
       error: [ApiNotFoundError, ApiQueryError],
     }).annotate(OpenApi.Description, "Delete a todo"),

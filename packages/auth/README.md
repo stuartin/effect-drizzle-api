@@ -6,8 +6,8 @@ See the [project README](../../README.md) for installation and workspace command
 
 ## Exports
 
-| Import       | Contents                                                                      |
-| ------------ | ----------------------------------------------------------------------------- |
+| Import       | Contents                                                                                                        |
+| ------------ | --------------------------------------------------------------------------------------------------------------- |
 | `@repo/auth` | `auth` (the better-auth instance), `AuthService`, and `AuthLayer`, which mounts the handler at `/api/v1/auth/*` |
 
 ## Schema
@@ -16,9 +16,9 @@ better-auth's tables are generated into `packages/db/src/schema/auth-schema.ts`.
 
 ## Configuration
 
-| Variable             | Purpose                                                      |
-| -------------------- | ------------------------------------------------------------ |
+| Variable             | Purpose                                                         |
+| -------------------- | --------------------------------------------------------------- |
 | `BETTER_AUTH_SECRET` | Signing secret. Optional in development; required in production |
-| `BETTER_AUTH_URL`    | Public base URL of the server                                |
+| `BETTER_AUTH_URL`    | Public base URL of the server                                   |
 
 Run `bun run type-check` to check TypeScript.

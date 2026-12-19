@@ -1,5 +1,5 @@
 import { Schema } from "effect";
-import { DBID } from "../../shared";
+import { EntityId } from "../../shared";
 
 // @repo/db checks these against the relevant schema table: see src/schema/app-schema-type-checks.ts there.
 
@@ -9,7 +9,7 @@ const completed = Schema.Boolean.annotate({
 });
 
 export const Todo = Schema.Struct({
-  id: DBID,
+  id: EntityId,
   title,
   completed,
   createdAt: Schema.Date,

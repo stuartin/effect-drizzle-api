@@ -1,5 +1,5 @@
 import { Schema } from "effect";
 
-/** A database row id: a positive integer. */
-export const DBID = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1));
-export type DBID = typeof DBID.Type;
+/** The id of a stored entity: a positive integer. */
+export const EntityId = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1));
+export type EntityId = typeof EntityId.Type;

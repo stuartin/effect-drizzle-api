@@ -34,7 +34,7 @@ The server does not create the database or run migrations at startup.
 | `SERVER_HOST`            | `localhost`             | Bind address                                                      |
 | `SERVER_IDLE_TIMEOUT`    | `120`                   | Idle connection timeout in seconds                                |
 | `SERVER_ALLOWED_ORIGINS` | `http://localhost:5173` | Comma-separated browser origins allowed by CORS                   |
-| `DB_URL`                 | `packages/db/data.db`   | SQLite file; a relative value resolves from the working directory |
+| `DB_URL`                 | `data/data.db`          | SQLite file; a relative value resolves from the working directory |
 
 Server settings are defined in `src/config.ts`. `DB_URL` is read by `@repo/db`, and the `BETTER_AUTH_*` variables by better-auth.
 

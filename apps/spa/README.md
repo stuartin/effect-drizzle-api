@@ -10,7 +10,7 @@ From the project root, `bun run dev` starts this app on `http://localhost:5173` 
 
 ## API origin
 
-The client calls the API on the page's own origin (`src/lib/config.ts`): the server serves the built SPA in production, and Vite proxies `/api` in development. To call an API on another origin, set `VITE_API_ORIGIN` when you build, and add the SPA's origin to the server's `SERVER_ALLOWED_ORIGINS`.
+The client calls the API on the page's own origin (`window.location.origin` in `src/lib/api.ts`): the server serves the built SPA in production, and Vite proxies `/api` in development.
 
 ## Layout
 

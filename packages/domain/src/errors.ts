@@ -1,7 +1,7 @@
 import { Schema } from "effect";
 import { HttpApiSchema } from "effect/http-api";
 
-export class DBNotFoundError extends Schema.TaggedError<DBNotFoundError>()(
+export class NotFoundError extends Schema.TaggedError<NotFoundError>()(
   "NotFoundError",
   { id: Schema.Int },
 ) {}
@@ -16,7 +16,7 @@ export class DBQueryError extends Schema.TaggedError<DBQueryError>()(
   { message: Schema.String },
 ) {}
 
-export const ApiNotFoundError = DBNotFoundError.pipe(
+export const ApiNotFoundError = NotFoundError.pipe(
   HttpApiSchema.status(404),
   Schema.annotateEncoded({
     identifier: "NotFoundError",

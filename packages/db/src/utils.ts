@@ -1,4 +1,4 @@
-import { DBError, DBNotFoundError, DBQueryError } from "@repo/domain/errors";
+import { DBError, DBQueryError, NotFoundError } from "@repo/domain/errors";
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
 import { Effect } from "effect";
 
@@ -16,12 +16,12 @@ export const itemOrDBError = <A, E, R>(
 export const itemOrNotFoundError = <A, E, R>(
   id: number,
   effect: Effect.Effect<ReadonlyArray<A>, E, R>,
-): Effect.Effect<A, E | DBNotFoundError, R> =>
+): Effect.Effect<A, E | NotFoundError, R> =>
   effect.pipe(
     Effect.flatMap((rows) =>
       rows[0]
         ? Effect.succeed(rows[0])
-        : Effect.fail(new DBNotFoundError({ id })),
+        : Effect.fail(new NotFoundError({ id })),
     ),
   );
 

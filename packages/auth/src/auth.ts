@@ -15,13 +15,16 @@ export const auth = betterAuth({
   }),
 });
 
-export class AuthService extends Context.Service<AuthService>()("AuthService", {
-  make: Effect.sync(() => {
-    return {
-      auth,
-      handler: HttpEffect.fromWebHandler(auth.handler),
-    };
-  }),
-}) {
+export class AuthService extends Context.Service<AuthService>()(
+  "@repo/auth/AuthService",
+  {
+    make: Effect.sync(() => {
+      return {
+        auth,
+        handler: HttpEffect.fromWebHandler(auth.handler),
+      };
+    }),
+  },
+) {
   static readonly layer = Layer.effect(this, this.make);
 }

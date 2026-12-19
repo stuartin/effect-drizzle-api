@@ -1,4 +1,4 @@
-import { DBNotFoundError } from "@repo/domain/errors";
+import { NotFoundError } from "@repo/domain/errors";
 import type { Todo, TodoInsert, TodoUpdate } from "@repo/domain/todos";
 import { eq } from "drizzle-orm";
 import { Context, Effect, Layer } from "effect";
@@ -10,7 +10,7 @@ import { itemOrDBError, itemOrNotFoundError, toDBQueryError } from "../utils";
 export class TodosRepository extends Context.Service<
   TodosRepository,
   Repository<Todo, TodoInsert, TodoUpdate>
->()("TodosRepository") {
+>()("@repo/db/TodosRepository") {
   static readonly layer = Layer.effect(
     TodosRepository,
     Effect.gen(function* () {
@@ -25,7 +25,7 @@ export class TodosRepository extends Context.Service<
           });
 
           if (!item) {
-            return yield* new DBNotFoundError({ id });
+            return yield* new NotFoundError({ id });
           }
 
           return item;

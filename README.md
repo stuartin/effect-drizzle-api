@@ -33,7 +33,7 @@ cd packages/db
 bun run db:push
 ```
 
-By default this creates `packages/db/data.db`. The file is gitignored.
+By default this creates `data/data.db` at the project root. The file is gitignored.
 
 Start the server and the SPA dev server from the project root:
 
@@ -110,9 +110,7 @@ Each workspace README covers its own configuration and commands.
 | `SERVER_ALLOWED_ORIGINS` | `http://localhost:5173` | Comma-separated browser origins allowed by CORS                      |
 | `BETTER_AUTH_SECRET`     | better-auth default     | Signing secret; required in production                               |
 | `BETTER_AUTH_URL`        | request origin          | Public base URL of the server                                        |
-| `DB_URL`                 | `packages/db/data.db`   | SQLite file; a relative value resolves from the working directory    |
-
-The SPA reads one optional build-time variable, `VITE_API_ORIGIN`. See [apps/spa](apps/spa).
+| `DB_URL`                 | `data/data.db`          | SQLite file; a relative value resolves from the working directory    |
 
 ## Commands
 

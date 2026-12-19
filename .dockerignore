@@ -11,9 +11,9 @@ coverage
 **/.env
 **/.env.local
 **/.env.*.local
-packages/db/data.db
-packages/db/data.db-shm
-packages/db/data.db-wal
+data/*.db
+data/*.db-shm
+data/*.db-wal
 Dockerfile
 compose.yaml
 .dockerignore
