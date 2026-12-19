@@ -1,36 +1,48 @@
 # @repo/db
 
-Drizzle ORM on SQLite, exposed as Effect services.
+Drizzle ORM on SQLite, exposed as Effect services. Server-side only: do not import it from the SPA.
 
 See the [project README](../../README.md) for installation and workspace commands.
 
 ## Exports
 
-| Import                     | Contents                                                                               |
-| -------------------------- | -------------------------------------------------------------------------------------- |
-| `@repo/db`                 | `DB` service: a Drizzle client over `@effect/sql-sqlite-bun`, plus `DB.layer`          |
-| `@repo/db/TodosRepository` | `TodosRepository` service and layer; `SelectTodos`, `TodoInsert`, `TodoUpdate` schemas |
-| `@repo/db/types`           | `DBID` schema and the generic `Repository<Select, Insert, Update>` type                |
-| `@repo/db/errors`          | `DBNotFoundError`, `DBError`, and Drizzle's `EffectDrizzleQueryError`                  |
+| Import                  | Contents                                                                                 |
+| ----------------------- | ---------------------------------------------------------------------------------------- |
+| `@repo/db`              | `DBService`: a Drizzle client over `@effect/sql-sqlite-bun`, plus `DBService.layer`       |
+| `@repo/db/repos`        | `TodosRepository` service and layer                                                      |
+| `@repo/db/types`        | The generic `Repository<Select, Insert, Update>` type                                    |
+| `@repo/db/schema`       | Drizzle tables and relations, for libraries such as better-auth                          |
+| `@repo/db/bun-database` | `bunDB`: a plain (non-Effect) Drizzle client over `bun:sqlite`, for better-auth          |
 
-`src/schema.ts` defines the tables. `src/relations.ts` registers them for the relational query API (`db.query.*`). `drizzle-orm/effect-schema` derives the repository schemas from the tables, and `@repo/domain` builds the HTTP contracts from those.
-
-Consumers provide `DB.layer` under the repository layer:
+Consumers provide `DBService.layer` under the repository layer:
 
 ```ts
-TodosRepository.layer.pipe(Layer.provide(DB.layer));
+TodosRepository.layer.pipe(Layer.provide(DBService.layer));
 ```
+
+## Schema
+
+| File                                   | Contents                                                                 |
+| -------------------------------------- | ------------------------------------------------------------------------ |
+| `src/schema/app-schema.ts`             | App tables (`todos`) and their relations                                 |
+| `src/schema/auth-schema.ts`            | better-auth tables. Generated: run `bun run db:generate` from the root   |
+| `src/schema/relations/index.ts`        | Combines all relations for the relational query API (`db.query.*`)       |
+| `src/schema/app-schema-type-checks.ts` | Fails type-check when the hand-written `@repo/domain` schemas drift from the tables |
+
+The Todo schemas live in `@repo/domain`, written by hand so the browser never loads Drizzle. Repositories take and return those types, and convert Drizzle query errors into `DBQueryError` (the SQL is logged, not sent to clients).
 
 ## Database
 
-`DB_URL` sets the SQLite file path. It defaults to `packages/db/data.db`, resolved from this package rather than the working directory, so the API and drizzle-kit share one file. A relative `DB_URL` resolves from the process working directory. `DBConfig` needs the Effect `Path` service; `DB.layer` and `drizzle.config.ts` provide `BunPath.layer`.
+`DB_URL` sets the SQLite file path. It defaults to `packages/db/data.db`, resolved from this package rather than the working directory, so the server and drizzle-kit share one file. A relative `DB_URL` resolves from the process working directory.
 
 Run from this directory:
 
 | Command               | Purpose                                                 |
 | --------------------- | ------------------------------------------------------- |
-| `bun run db:push`     | Apply `src/schema.ts` directly to the database          |
+| `bun run db:push`     | Apply the schema directly to the database               |
 | `bun run db:generate` | Write a SQL migration for schema changes to `./drizzle` |
 | `bun run db:migrate`  | Apply pending migrations from `./drizzle`               |
 
-Run `bun run type-check` from this directory to check TypeScript. This package has no development server.
+From the project root, `bun run db:generate` regenerates `auth-schema.ts` from `@repo/auth` first, then writes the migration.
+
+Run `bun run type-check` to check TypeScript.

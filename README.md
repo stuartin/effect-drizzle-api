@@ -1,14 +1,15 @@
 # effect-drizzle-api
 
-A Todo HTTP API built with [Effect](https://effect.website) v4 and [Drizzle ORM](https://orm.drizzle.team) on SQLite. It runs on Bun in a Turborepo monorepo.
+A Todo app built with [Effect](https://effect.website) v4, [Drizzle ORM](https://orm.drizzle.team) on SQLite, [better-auth](https://www.better-auth.com) and a SvelteKit SPA. It runs on Bun in a Turborepo monorepo.
 
-The Drizzle table is the single source of truth. Drizzle's `effect-schema` integration derives Effect schemas from it. Those schemas are reused as HTTP API contracts, and Scalar renders the OpenAPI docs from the contracts.
+`@repo/domain` holds the HTTP contracts: Effect schemas and an `HttpApi`. The server implements them, the SPA calls them through a typed client, and Scalar renders the OpenAPI docs from them. The Drizzle tables live in `@repo/db`, which type-checks that the hand-written domain schemas still match them.
 
 ```text
-schema.ts (Drizzle table)
-  └─► TodosRepository  — select/insert/update schemas + CRUD service   (@repo/db)
-        └─► Todo, TodoInsert, TodoUpdate, TodoGroup — HTTP contracts  (@repo/domain)
-              └─► handlers, CORS, Scalar docs, Bun server               (apps/api)
+@repo/domain  — schemas, errors, HttpApi contracts (effect only; safe for the browser)
+  ├─► @repo/db      — Drizzle tables, DBService, TodosRepository
+  │     └─► @repo/auth  — better-auth over the same database
+  ├─► apps/spa      — SvelteKit SPA with a typed API client
+  └─► apps/server   — Bun server: handlers, auth, Scalar docs, the built SPA
 ```
 
 ## Requirements
@@ -22,6 +23,7 @@ From the project root:
 
 ```sh
 bun install
+cp .env.example .env
 ```
 
 Create the SQLite database from the Drizzle schema:
@@ -33,26 +35,29 @@ bun run db:push
 
 By default this creates `packages/db/data.db`. The file is gitignored.
 
-Configure and start the API:
+Start the server and the SPA dev server from the project root:
 
 ```sh
-cd apps/api
-cp .env.example .env
 bun run dev
 ```
 
-The server listens on `http://localhost:9000`:
+| URL                           | What it serves                                    |
+| ----------------------------- | ------------------------------------------------- |
+| `http://localhost:5173`       | SPA (Vite dev server; proxies `/api` to the server) |
+| `http://localhost:9000/api/v1` | Scalar API reference (OpenAPI)                    |
+
+The API:
 
 | Path                       | Description                           |
 | -------------------------- | ------------------------------------- |
-| `GET /api/v1`              | Scalar API reference (OpenAPI)        |
 | `GET /api/v1/todos`        | List all todos                        |
 | `GET /api/v1/todos/:id`    | Get a todo (404 if missing)           |
 | `POST /api/v1/todos`       | Create a todo (`201`)                 |
 | `PATCH /api/v1/todos/:id`  | Update a todo's title or status       |
 | `DELETE /api/v1/todos/:id` | Delete a todo (`204`, 404 if missing) |
+| `/api/v1/auth/*`           | better-auth (email and password)      |
 
-Every other path serves the SPA. In development, the Vite dev server proxies `/api` to this server.
+Every other path on port 9000 serves the built SPA from `apps/server/public`, after `bun run build`.
 
 ```sh
 curl -X POST http://localhost:9000/api/v1/todos \
@@ -62,7 +67,7 @@ curl -X POST http://localhost:9000/api/v1/todos \
 
 ## Run with Docker
 
-The production image serves the API, the docs and the built SPA from one Bun process on port 9000. better-auth needs a secret in production, so put `BETTER_AUTH_SECRET` in a `.env` file at the project root (gitignored), which Compose reads. Then, from the project root:
+The production image serves the API, the docs and the built SPA from one Bun process on port 9000. better-auth needs a secret in production, so set `BETTER_AUTH_SECRET` in the root `.env`, which Compose reads. Then, from the project root:
 
 ```sh
 echo "BETTER_AUTH_SECRET=$(openssl rand -base64 32)" >> .env
@@ -76,66 +81,64 @@ Then open `http://localhost:9000`.
 | `migrate` | Applies pending migrations from `packages/db/drizzle`, then exits              |
 | `server`  | Starts after `migrate` succeeds and serves the app with `DB_URL=/data/data.db` |
 
-The SQLite database, and its WAL files, live in the `db-data` named volume mounted at `/data`, so data survives container rebuilds. `migrate` runs `drizzle-kit migrate` on every `up` and skips migrations already applied, so run `bun run db:generate` in `packages/db` after a schema change and rebuild. Run `docker compose down -v` to delete the database.
+The SQLite database, and its WAL files, live in the `db-data` named volume mounted at `/data`, so data survives container rebuilds. `migrate` runs `drizzle-kit migrate` on every `up` and skips migrations already applied, so run `bun run db:generate` after a schema change and rebuild. Run `docker compose down -v` to delete the database.
 
-Keep host port 9000: the SPA calls the API at `http://localhost:9000`, the `SPA_ORIGIN` default in `apps/spa/src/lib/config.ts`.
+The SPA calls the API on its own origin, so you can map the server to any host port.
 
 ## Workspaces
 
-| Workspace                                                | Responsibility                                                     |
-| -------------------------------------------------------- | ------------------------------------------------------------------ |
-| [apps/api](apps/api)                                     | Bun HTTP server: Todo handlers, CORS, Scalar docs at `/api/v1`     |
-| [packages/domain](packages/domain)                       | HTTP API contracts (`Api`, `TodoGroup`) and HTTP error mappings    |
-| [packages/db](packages/db)                               | Drizzle schema, `DB` service, `TodosRepository`, drizzle-kit config |
-| [packages/config-typescript](packages/config-typescript) | Shared `tsconfig` base                                             |
+| Workspace                                                | Responsibility                                                       |
+| -------------------------------------------------------- | -------------------------------------------------------------------- |
+| [apps/server](apps/server)                               | Bun HTTP server: Todo handlers, auth routes, CORS, Scalar docs, SPA  |
+| [apps/spa](apps/spa)                                     | SvelteKit SPA (static adapter) with shadcn-svelte and effect-atom    |
+| [packages/domain](packages/domain)                       | Schemas, errors and `HttpApi` contracts shared by server and SPA     |
+| [packages/db](packages/db)                               | Drizzle schema, `DBService`, `TodosRepository`, drizzle-kit config   |
+| [packages/auth](packages/auth)                           | better-auth instance and the router layer that mounts it             |
+| [packages/config-typescript](packages/config-typescript) | Shared `tsconfig` base                                               |
 
 Each workspace README covers its own configuration and commands.
 
 ## Configuration
 
-The API reads its settings from `apps/api/.env`. Bun loads that file from the working directory, so run the app from `apps/api`.
+`bun run dev` starts the server from the project root, so Bun loads the root `.env`. Copy `.env.example` to start.
 
-| Variable                 | Default                 | Purpose                                         |
-| ------------------------ | ----------------------- | ----------------------------------------------- |
-| `SERVER_PORT`            | `9000`                  | HTTP port                                       |
-| `SERVER_HOST`            | `localhost`             | Bind address                                    |
-| `SERVER_IDLE_TIMEOUT`    | `120`                   | Idle connection timeout in seconds              |
-| `SERVER_ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated browser origins allowed by CORS |
-| `DB_URL`                 | `packages/db/data.db`   | Path to the SQLite database file                |
+| Variable                 | Default                 | Purpose                                                              |
+| ------------------------ | ----------------------- | -------------------------------------------------------------------- |
+| `SERVER_PORT`            | `9000`                  | HTTP port                                                            |
+| `SERVER_HOST`            | `localhost`             | Bind address                                                         |
+| `SERVER_IDLE_TIMEOUT`    | `120`                   | Idle connection timeout in seconds                                   |
+| `SERVER_ALLOWED_ORIGINS` | `http://localhost:5173` | Comma-separated browser origins allowed by CORS                      |
+| `BETTER_AUTH_SECRET`     | better-auth default     | Signing secret; required in production                               |
+| `BETTER_AUTH_URL`        | request origin          | Public base URL of the server                                        |
+| `DB_URL`                 | `packages/db/data.db`   | SQLite file; a relative value resolves from the working directory    |
 
-If `DB_URL` is not set, the API and drizzle-kit both use `packages/db/data.db`, whatever the working directory. A relative `DB_URL` resolves from the process working directory.
+The SPA reads one optional build-time variable, `VITE_API_ORIGIN`. See [apps/spa](apps/spa).
 
 ## Commands
 
 Run these from the project root:
 
-| Command               | Purpose                                        |
-| --------------------- | ---------------------------------------------- |
-| `bun run dev`         | Start all workspaces that define `dev` (Turbo) |
-| `bun run check`       | Lint, then type-check every workspace          |
-| `bun run type-check`  | Type-check every workspace                     |
-| `bun run lint`        | Lint with Biome                                |
-| `bun run format`      | Format with Biome                              |
-| `bun run build`       | Build workspaces that define `build`           |
-| `bun run test`        | Run tests in workspaces that define `test`     |
-| `bun run db:generate` | Generate a SQL migration from schema changes   |
-
-Database commands, run from `packages/db`:
-
-| Command               | Purpose                                           |
-| --------------------- | ------------------------------------------------- |
-| `bun run db:push`     | Apply the current schema directly to the database |
-| `bun run db:generate` | Write a SQL migration to `packages/db/drizzle`    |
+| Command               | Purpose                                                              |
+| --------------------- | -------------------------------------------------------------------- |
+| `bun run dev`         | Start the server and the SPA dev server (Turbo)                      |
+| `bun run check`       | Lint, then type-check every workspace, including the SPA             |
+| `bun run type-check`  | Type-check every workspace                                           |
+| `bun run lint`        | Lint with Biome                                                      |
+| `bun run format`      | Format with Biome                                                    |
+| `bun run build`       | Build the SPA, then bundle the server with it                        |
+| `bun run test`        | Run tests in workspaces that define `test`                           |
+| `bun run db:generate` | Regenerate the better-auth schema, then write a SQL migration        |
+| `bun run db:migrate`  | Apply pending migrations                                             |
 
 ## Add a resource
 
 To add a resource alongside Todos:
 
-1. **Table**: add it to `packages/db/src/schema.ts` and register it in `relations.ts`.
-2. **Repository**: create `packages/db/src/<name>/<Name>Repository.ts`. Derive the schemas with `createSelectSchema`, `createInsertSchema` and `createUpdateSchema`, then implement the `Repository` type from `types.ts`. Export it in `packages/db/package.json`.
-3. **Contracts**: in `packages/domain/src/<name>/`, annotate the derived schemas and define an `HttpApiGroup`. Add it to `Api` in `src/Api.ts`.
-4. **Handlers**: in `apps/api/src/api/<Name>.ts`, implement the group with `HttpApiBuilder.group`. Provide the layer in `src/index.ts`.
-5. Run `bun run db:push` (or `db:generate`) and `bun run check`.
+1. **Contract**: in `packages/domain/src/features/<name>/`, write the schemas (`<name>-schema.ts`) and an `HttpApiGroup` (`<name>-api.ts`). Add the group to `Api` in `src/api.ts` and export both files in `packages/domain/package.json`.
+2. **Table**: add it to `packages/db/src/schema/app-schema.ts` and its relations to `appRelations`. Add a drift check for the new schemas to `src/schema/app-schema-type-checks.ts`.
+3. **Repository**: create `packages/db/src/repos/<name>-repository.ts` that implements the `Repository` type from `src/types.ts` with the domain schemas, and export it from `src/repos/index.ts`.
+4. **Handlers**: in `apps/server/src/api/<name>.ts`, implement the group with `HttpApiBuilder.group` and provide the layer in `src/index.ts`.
+5. Run `bun run db:generate` (or `db:push` in `packages/db`) and `bun run check`.
 
 ## Project guides
 

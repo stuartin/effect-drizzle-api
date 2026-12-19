@@ -14,7 +14,6 @@ services:
     build:
       context: .
       target: runtime
-    # The SPA calls the API at http://localhost:9000 (SPA_ORIGIN default), so keep host port 9000.
     ports:
       - "9000:9000"
     environment:

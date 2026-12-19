@@ -5,6 +5,10 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  server: {
+    // The SPA calls the API on its own origin; forward those calls to the Bun server.
+    proxy: { "/api": "http://localhost:9000" },
+  },
   plugins: [
     tailwindcss(),
     sveltekit({

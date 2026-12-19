@@ -1,19 +1,28 @@
 # @repo/domain
 
-Shared Effect package for workspace consumers.
+The HTTP contract shared by the server and the SPA: Effect schemas, typed errors and the `HttpApi`. It depends only on `effect`, so it is safe to bundle into the browser. Keep it that way: never import `@repo/db` or other server code here.
 
 See the [project README](../../README.md) for installation and workspace commands.
 
-## Use and extend
+## Exports
 
-Put each public API in a named file such as `src/X.ts`. Keep its schemas, types, typed errors, and usage examples with the API. If the implementation grows, put private code in `src/internal/x.ts`. Add an export such as `"./X": "./src/X.ts"` to `package.json` so workspace consumers can import the module by subpath.
+| Import                         | Contents                                                                 |
+| ------------------------------ | ------------------------------------------------------------------------ |
+| `@repo/domain/api`             | `Api`, the full `HttpApi`, and `API_PREFIX` (`/api/v1`)                   |
+| `@repo/domain/errors`          | `DBNotFoundError`, `DBError`, `DBQueryError` and their HTTP mappings (`ApiNotFoundError`, `ApiError`, `ApiQueryError`) |
+| `@repo/domain/shared`          | `DBID`, the id schema                                                    |
+| `@repo/domain/todos`           | `Todo`, `TodoInsert`, `TodoUpdate` schemas and types                     |
+| `@repo/domain/todos/contract`  | `TodosGroup`, the Todo endpoints                                         |
 
-For local experiments, keep a `scratchpad.ts` at the package root. If a module adds a `scratch` script, run `bun run scratch` from this directory.
+## Layout
 
-For Bun or Node projects, select **Publishable Library** to add a build that emits JavaScript and TypeScript declarations and a pack script that creates an npm tarball.
+Each feature lives in `src/features/<name>/`:
 
-`@repo/domain/Api` defines the base HTTP API. Update its server handlers and clients together when contracts change.
-`@repo/domain/Todos` defines the Todo schemas derived from `@repo/db`, with API annotations.
-`@repo/domain/TodosApi` defines the typed todo HTTP endpoints.
+- `<name>-schema.ts`: the schemas, with OpenAPI annotations
+- `<name>-api.ts`: the `HttpApiGroup`
 
-Run `bun run type-check` from this directory to check TypeScript. This package has no separate development server.
+Add the group to `Api` in `src/api.ts` and export both files in `package.json`. When you change a contract, update the server handlers and the SPA together.
+
+The schemas are written by hand. `@repo/db` checks them against its Drizzle tables in `src/schema/app-schema-type-checks.ts`, so a mismatch fails `bun run check`.
+
+Run `bun run type-check` to check TypeScript.

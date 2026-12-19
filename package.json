@@ -14,7 +14,7 @@
     "lint": "biome lint",
     "test": "turbo run test",
     "prepare": "effect-language-service patch",
-    "db:generate": "turbo run db:generate",
+    "db:generate": "bun run --filter '@repo/auth' auth:generate && bun run --filter '@repo/db' db:generate",
     "db:migrate": "bun run --filter '@repo/db' db:migrate"
   },
   "devDependencies": {
@@ -41,7 +41,6 @@
     "@effect/platform-bun": "4.2.0",
     "@effect/sql-sqlite-bun": "^4.2.1",
     "@types/bun": "^1.4.5",
-    "@yielded/auth": "^0.1.0-beta.50",
     "effect": "4.2.0",
     "typescript": "6.0.3",
     "vitest": "^5.1.0"

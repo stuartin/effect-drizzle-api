@@ -14,7 +14,6 @@
     "@effect/platform-bun": "catalog:",
     "@effect/sql-sqlite-bun": "catalog:",
     "@repo/domain": "workspace:*",
-    "@yielded/auth": "catalog:",
     "drizzle-orm": "^1.0.0-rc.6",
     "effect": "catalog:"
   },
