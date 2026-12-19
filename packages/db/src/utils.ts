@@ -25,10 +25,6 @@ export const itemOrNotFoundError = <A, E, R>(
     ),
   );
 
-/**
- * Logs a failed Drizzle query, with its SQL, on the server and replaces it with a
- * `DBQueryError` that is safe to send to clients.
- */
 export const toDBQueryError = <A, E, R>(
   effect: Effect.Effect<A, E | EffectDrizzleQueryError, R>,
 ) =>

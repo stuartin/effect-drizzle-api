@@ -1,15 +1,9 @@
 import * as BunPath from "@effect/platform-bun/BunPath";
 import { Config, Effect, Path } from "effect";
 
-/**
- * Database settings. `DB_URL` sets the SQLite file path; a relative value resolves
- * from the process working directory. Without it, every consumer (the server,
- * drizzle-kit, the better-auth CLI) shares `data/data.db` at the repository root,
- * whichever directory the command runs from.
- */
 export const DBConfig = Effect.gen(function* () {
   const path = yield* Path.Path;
-  // This file is packages/db/src/config.ts, so the repository root is three levels up.
+  // Resolved from this file, not the cwd, so the server, drizzle-kit and the better-auth CLI share one database.
   const repoRoot = yield* path.fromFileUrl(
     new URL("../../../", import.meta.url),
   );

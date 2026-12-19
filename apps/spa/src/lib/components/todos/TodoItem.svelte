@@ -34,7 +34,6 @@
   const checkboxId = $derived(`todo-${todo.id}`);
   const canSave = $derived(draft.trim().length > 0 && !pending);
 
-  /** Runs a call, tracks its pending state and keeps its error message. */
   async function run(call: Promise<Exit.Exit<unknown, unknown>>) {
     pending = true;
     error = undefined;
@@ -67,7 +66,6 @@
     }
   }
 
-  // Svelte attachment: focus the title input when edit mode opens.
   const focusOnMount = (node: HTMLElement) => node.focus();
 </script>
 

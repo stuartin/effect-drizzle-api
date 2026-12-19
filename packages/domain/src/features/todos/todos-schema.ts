@@ -1,7 +1,7 @@
 import { Schema } from "effect";
 import { EntityId } from "../../shared";
 
-// @repo/db checks these against the relevant schema table: see src/schema/app-schema-type-checks.ts there.
+// Checked against the Drizzle tables in @repo/db: see src/schema/app-schema-type-checks.ts.
 
 const title = Schema.String.annotate({ description: "The todo title" });
 const completed = Schema.Boolean.annotate({

@@ -10,7 +10,6 @@ export class DBError extends Schema.TaggedError<DBError>()("DBError", {
   message: Schema.String,
 }) {}
 
-/** A query that failed in the database. The SQL is logged on the server and never sent to clients. */
 export class DBQueryError extends Schema.TaggedError<DBQueryError>()(
   "QueryError",
   { message: Schema.String },

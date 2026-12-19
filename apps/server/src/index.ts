@@ -25,7 +25,6 @@ const SpaLayer = HttpStaticServer.layer({
   spa: true,
 });
 
-// NOTE: Modules append additional routers through Layer.mergeAll.
 const AllRoutesLayers = Layer.mergeAll(
   AuthLayer,
   DocsLayer,
@@ -33,11 +32,8 @@ const AllRoutesLayers = Layer.mergeAll(
   SpaLayer,
 );
 
-// NOTE: Modules append additional server layers through Layer.mergeAll.
 const ServerLayers = Layer.mergeAll(BunHttpServer.layerConfig(ServerConfig));
 
-// The SPA is served from this server (and proxied by Vite in development), so every
-// browser request is same-origin and no CORS layer is needed.
 const main = HttpRouter.serve(AllRoutesLayers).pipe(
   Layer.provide(ServerLayers),
   Layer.launch,

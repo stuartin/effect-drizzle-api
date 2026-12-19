@@ -18,7 +18,6 @@ services:
       - "9000:9000"
     environment:
       DB_URL: /data/data.db
-      # The URL users open. Set APP_URL in the shell or .env when the app is reachable elsewhere.
       APP_URL: ${APP_URL:-http://localhost:9000}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
     volumes:

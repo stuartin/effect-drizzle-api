@@ -3,7 +3,6 @@ import { Cause, Effect, Predicate } from "effect";
 import { Atom, Reactivity } from "effect/reactivity";
 import { ApiClient } from "../api";
 
-/** Every mutation invalidates this key, so the list query re-runs after a write. */
 const todosKeys = ["todos"];
 
 export const todosAtom = ApiClient.query("todos", "list", {
@@ -43,7 +42,6 @@ export const deleteTodoAtom = Atom.family((id: Todo["id"]) =>
   ),
 );
 
-/** A user-facing message for a failed call, or `undefined` when it was only interrupted. */
 export const describeFailure = (
   cause: Cause.Cause<unknown>,
 ): string | undefined => {
