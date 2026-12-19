@@ -6,15 +6,15 @@
   import type { Todo } from "@repo/domain/todos";
   import { Exit } from "effect";
   import { useAtomSet } from "effect-atom-svelte";
-  import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
-  import { Button } from "#lib/components/ui/button/index.js";
-  import { Checkbox } from "#lib/components/ui/checkbox/index.js";
-  import { Input } from "#lib/components/ui/input/index.js";
   import {
     deleteTodoAtom,
     describeFailure,
     updateTodoAtom,
-  } from "#lib/todos.ts";
+  } from "#lib/atoms/todos-atom.ts";
+  import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
+  import { Button } from "#lib/components/ui/button/index.js";
+  import { Checkbox } from "#lib/components/ui/checkbox/index.js";
+  import { Input } from "#lib/components/ui/input/index.js";
 
   let { todo }: { todo: Todo } = $props();
 

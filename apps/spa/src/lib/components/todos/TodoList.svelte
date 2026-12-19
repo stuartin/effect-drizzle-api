@@ -1,6 +1,6 @@
 <script lang="ts">
   import { useAtomSuspense } from "effect-atom-svelte";
-  import { todosAtom } from "#lib/todos.ts";
+  import { todosAtom } from "#lib/atoms/todos-atom.ts";
   import TodoItem from "./TodoItem.svelte";
 
   // Awaited here so the parent <svelte:boundary> shows its pending/failed snippets.

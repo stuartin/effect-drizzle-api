@@ -2,10 +2,10 @@
   import PlusIcon from "@lucide/svelte/icons/plus";
   import { Exit } from "effect";
   import { useAtomSet } from "effect-atom-svelte";
+  import { createTodoAtom, describeFailure } from "#lib/atoms/todos-atom.ts";
   import { Button } from "#lib/components/ui/button/index.js";
   import { Input } from "#lib/components/ui/input/index.js";
   import { Label } from "#lib/components/ui/label/index.js";
-  import { createTodoAtom, describeFailure } from "#lib/todos.ts";
 
   const create = useAtomSet(createTodoAtom, { mode: "promiseExit" });
 

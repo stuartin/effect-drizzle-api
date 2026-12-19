@@ -1,11 +1,11 @@
 <script lang="ts">
   import { useAtomRefresh } from "effect-atom-svelte";
+  import { todosAtom } from "#lib/atoms/todos-atom.ts";
   import TodoCreateForm from "#lib/components/todos/TodoCreateForm.svelte";
   import TodoList from "#lib/components/todos/TodoList.svelte";
   import { Button } from "#lib/components/ui/button/index.js";
   import * as Card from "#lib/components/ui/card/index.js";
   import { Skeleton } from "#lib/components/ui/skeleton/index.js";
-  import { todosAtom } from "#lib/todos.ts";
 
   const retry = useAtomRefresh(todosAtom);
 </script>
