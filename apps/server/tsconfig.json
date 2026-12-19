@@ -1,13 +1,4 @@
 {
   "extends": "@repo/config-typescript/base.json",
-  "compilerOptions": {
-    "rootDir": "../..",
-    "outDir": "dist",
-    "noEmit": true,
-    "declaration": false,
-    "declarationMap": false,
-    "types": ["bun"]
-  },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["src"]
 }
