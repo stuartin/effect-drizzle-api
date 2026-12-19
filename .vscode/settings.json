@@ -4,6 +4,8 @@
   "editor.defaultFormatter": "biomejs.biome",
   "workbench.browser.openLocalhostLinks": false,
   "workbench.externalBrowser": "chrome",
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "editor.codeActionsOnSave": {
     "source.organizeImports.biome": "explicit"
   },

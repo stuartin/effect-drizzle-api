@@ -43,7 +43,7 @@
           "extendsNativeError": "error",
           "globalConsole": "error",
           "globalConsoleInEffect": "error",
-          "globalDate": "error",
+          "globalDate": "off",
           "globalDateInEffect": "error",
           "globalFetch": "error",
           "globalFetchInEffect": "error",
