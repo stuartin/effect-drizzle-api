@@ -18,8 +18,8 @@ services:
       - "9000:9000"
     environment:
       DB_URL: /data/data.db
-      SERVER_ALLOWED_ORIGINS: ${SERVER_ALLOWED_ORIGINS:-http://localhost:9000}
-      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:9000}
+      # The URL users open. Set APP_URL in the shell or .env when the app is reachable elsewhere.
+      APP_URL: ${APP_URL:-http://localhost:9000}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
     volumes:
       - db-data:/data

@@ -17,37 +17,36 @@ bun run dev
 
 The server listens on `http://localhost:9000`:
 
-| Path              | Serves                               |
-| ----------------- | ------------------------------------ |
-| `/api/v1`         | Scalar API reference                 |
-| `/api/v1/todos`   | Todo endpoints                       |
-| `/api/v1/auth/*`  | better-auth                          |
-| everything else   | The built SPA from `public/`         |
+| Path             | Serves                       |
+| ---------------- | ---------------------------- |
+| `/api/v1`        | Scalar API reference         |
+| `/api/v1/todos`  | Todo endpoints               |
+| `/api/v1/auth/*` | better-auth                  |
+| everything else  | The built SPA from `public/` |
 
 The server does not create the database or run migrations at startup.
 
 ## Configuration
 
-| Variable                 | Default                 | Purpose                                                           |
-| ------------------------ | ----------------------- | ----------------------------------------------------------------- |
-| `SERVER_PORT`            | `9000`                  | HTTP port                                                         |
-| `SERVER_HOST`            | `localhost`             | Bind address                                                      |
-| `SERVER_IDLE_TIMEOUT`    | `120`                   | Idle connection timeout in seconds                                |
-| `SERVER_ALLOWED_ORIGINS` | `http://localhost:5173` | Comma-separated browser origins allowed by CORS                   |
-| `DB_URL`                 | `data/data.db`          | SQLite file; a relative value resolves from the working directory |
+| Variable              | Default        | Purpose                                                           |
+| --------------------- | -------------- | ----------------------------------------------------------------- |
+| `SERVER_PORT`         | `9000`         | HTTP port                                                         |
+| `SERVER_HOST`         | `localhost`    | Bind address                                                      |
+| `SERVER_IDLE_TIMEOUT` | `120`          | Idle connection timeout in seconds                                |
+| `DB_URL`              | `data/data.db` | SQLite file; a relative value resolves from the working directory |
 
-Server settings are defined in `src/config.ts`. `DB_URL` is read by `@repo/db`, and the `BETTER_AUTH_*` variables by better-auth.
+These settings, defined in `src/config.ts`, control where the process listens. `DB_URL` is read by `@repo/db`, and `APP_URL` and `BETTER_AUTH_SECRET` by `@repo/auth`.
 
-The SPA calls the API on its own origin (Vite proxies `/api` in development), so CORS only matters for browsers on other origins.
+There is no CORS layer: the server serves the SPA, and Vite proxies `/api` to it in development, so every browser request is same-origin. If you host the SPA on another origin, add `HttpRouter.cors` back in `src/index.ts`.
 
 ## Edit the server
 
-| File               | Purpose                                                    |
-| ------------------ | ---------------------------------------------------------- |
-| `src/index.ts`     | Composes the API, auth, docs, SPA, CORS and Bun server layers |
-| `src/api/todos.ts` | Todo handlers that delegate to `TodosRepository`           |
-| `src/api/docs.ts`  | Scalar docs at `/api/v1`                                   |
-| `src/config.ts`    | Server configuration                                       |
+| File               | Purpose                                                 |
+| ------------------ | ------------------------------------------------------- |
+| `src/index.ts`     | Composes the API, auth, docs, SPA and Bun server layers |
+| `src/api/todos.ts` | Todo handlers that delegate to `TodosRepository`        |
+| `src/api/docs.ts`  | Scalar docs at `/api/v1`                                |
+| `src/config.ts`    | Server configuration                                    |
 
 ## Build
 

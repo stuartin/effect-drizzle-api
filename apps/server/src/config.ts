@@ -6,7 +6,4 @@ export const ServerConfig = Config.all({
   idleTimeout: Config.Number("SERVER_IDLE_TIMEOUT").pipe(
     Config.withDefault(120),
   ),
-  allowedOrigins: Config.String("SERVER_ALLOWED_ORIGINS").pipe(
-    Config.withDefault("http://localhost:5173"),
-  ),
 });

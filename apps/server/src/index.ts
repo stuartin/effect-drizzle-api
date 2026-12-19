@@ -3,7 +3,7 @@ import * as BunPath from "@effect/platform-bun/BunPath";
 import { AuthLayer } from "@repo/auth";
 import { DBService } from "@repo/db";
 import { Api } from "@repo/domain/api";
-import { Array as Arr, Effect, Layer, String as Str } from "effect";
+import { Effect, Layer } from "effect";
 import { HttpRouter, HttpStaticServer } from "effect/http";
 import { HttpApiBuilder } from "effect/http-api";
 import { Path } from "effect/Path";
@@ -36,30 +36,11 @@ const AllRoutesLayers = Layer.mergeAll(
 // NOTE: Modules append additional server layers through Layer.mergeAll.
 const ServerLayers = Layer.mergeAll(BunHttpServer.layerConfig(ServerConfig));
 
-const main = Effect.gen(function* () {
-  const config = yield* ServerConfig;
-  const allowedOrigins = Arr.map(
-    Str.split(config.allowedOrigins, ","),
-    Str.trim,
-  );
-
-  yield* Effect.logInfo("CORS allowed origins").pipe(
-    Effect.annotateLogs({ allowedOrigins }),
-  );
-
-  const CorsRouters = AllRoutesLayers.pipe(
-    Layer.provide(
-      HttpRouter.cors({
-        allowedOrigins,
-        allowedMethods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-        allowedHeaders: ["Content-Type", "Authorization", "B3", "traceparent"],
-        exposedHeaders: ["Retry-After"],
-        credentials: true,
-      }),
-    ),
-  );
-
-  return HttpRouter.serve(CorsRouters).pipe(Layer.provide(ServerLayers));
-}).pipe(Layer.unwrap, Layer.launch);
+// The SPA is served from this server (and proxied by Vite in development), so every
+// browser request is same-origin and no CORS layer is needed.
+const main = HttpRouter.serve(AllRoutesLayers).pipe(
+  Layer.provide(ServerLayers),
+  Layer.launch,
+);
 
 BunRuntime.runMain(main);

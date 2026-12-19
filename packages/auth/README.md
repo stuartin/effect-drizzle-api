@@ -16,9 +16,11 @@ better-auth's tables are generated into `packages/db/src/schema/auth-schema.ts`.
 
 ## Configuration
 
-| Variable             | Purpose                                                         |
-| -------------------- | --------------------------------------------------------------- |
-| `BETTER_AUTH_SECRET` | Signing secret. Optional in development; required in production |
-| `BETTER_AUTH_URL`    | Public base URL of the server                                   |
+| Variable             | Purpose                                                                                                                            |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_URL`            | The origin users open (default `http://localhost:5173`, the Vite dev server). better-auth's base URL and the only origin it trusts |
+| `BETTER_AUTH_SECRET` | Signing secret. Optional in development; required in production                                                                    |
+
+Both are read through Effect `Config` in `src/config.ts` (`AuthConfig`). The secret is a `Config.Redacted`, so it never appears in logs.
 
 Run `bun run type-check` to check TypeScript.

@@ -41,10 +41,10 @@ Start the server and the SPA dev server from the project root:
 bun run dev
 ```
 
-| URL                           | What it serves                                    |
-| ----------------------------- | ------------------------------------------------- |
-| `http://localhost:5173`       | SPA (Vite dev server; proxies `/api` to the server) |
-| `http://localhost:9000/api/v1` | Scalar API reference (OpenAPI)                    |
+| URL                            | What it serves                                      |
+| ------------------------------ | --------------------------------------------------- |
+| `http://localhost:5173`        | SPA (Vite dev server; proxies `/api` to the server) |
+| `http://localhost:9000/api/v1` | Scalar API reference (OpenAPI)                      |
 
 The API:
 
@@ -67,7 +67,7 @@ curl -X POST http://localhost:9000/api/v1/todos \
 
 ## Run with Docker
 
-The production image serves the API, the docs and the built SPA from one Bun process on port 9000. better-auth needs a secret in production, so set `BETTER_AUTH_SECRET` in the root `.env`, which Compose reads. Then, from the project root:
+The production image serves the API, the docs and the built SPA from one Bun process on port 9000. better-auth needs a secret in production, so set `BETTER_AUTH_SECRET` in the root `.env`, which Compose reads. If users reach the app somewhere other than `http://localhost:9000`, set `APP_URL` too. Then, from the project root:
 
 ```sh
 echo "BETTER_AUTH_SECRET=$(openssl rand -base64 32)" >> .env
@@ -87,14 +87,14 @@ The SPA calls the API on its own origin, so you can map the server to any host p
 
 ## Workspaces
 
-| Workspace                                                | Responsibility                                                       |
-| -------------------------------------------------------- | -------------------------------------------------------------------- |
-| [apps/server](apps/server)                               | Bun HTTP server: Todo handlers, auth routes, CORS, Scalar docs, SPA  |
-| [apps/spa](apps/spa)                                     | SvelteKit SPA (static adapter) with shadcn-svelte and effect-atom    |
-| [packages/domain](packages/domain)                       | Schemas, errors and `HttpApi` contracts shared by server and SPA     |
-| [packages/db](packages/db)                               | Drizzle schema, `DBService`, `TodosRepository`, drizzle-kit config   |
-| [packages/auth](packages/auth)                           | better-auth instance and the router layer that mounts it             |
-| [packages/config-typescript](packages/config-typescript) | Shared `tsconfig` base                                               |
+| Workspace                                                | Responsibility                                                     |
+| -------------------------------------------------------- | ------------------------------------------------------------------ |
+| [apps/server](apps/server)                               | Bun HTTP server: Todo handlers, auth routes, Scalar docs, SPA      |
+| [apps/spa](apps/spa)                                     | SvelteKit SPA (static adapter) with shadcn-svelte and effect-atom  |
+| [packages/domain](packages/domain)                       | Schemas, errors and `HttpApi` contracts shared by server and SPA   |
+| [packages/db](packages/db)                               | Drizzle schema, `DBService`, `TodosRepository`, drizzle-kit config |
+| [packages/auth](packages/auth)                           | better-auth instance and the router layer that mounts it           |
+| [packages/config-typescript](packages/config-typescript) | Shared `tsconfig` base                                             |
 
 Each workspace README covers its own configuration and commands.
 
@@ -102,31 +102,32 @@ Each workspace README covers its own configuration and commands.
 
 `bun run dev` starts the server from the project root, so Bun loads the root `.env`. Copy `.env.example` to start.
 
-| Variable                 | Default                 | Purpose                                                              |
-| ------------------------ | ----------------------- | -------------------------------------------------------------------- |
-| `SERVER_PORT`            | `9000`                  | HTTP port                                                            |
-| `SERVER_HOST`            | `localhost`             | Bind address                                                         |
-| `SERVER_IDLE_TIMEOUT`    | `120`                   | Idle connection timeout in seconds                                   |
-| `SERVER_ALLOWED_ORIGINS` | `http://localhost:5173` | Comma-separated browser origins allowed by CORS                      |
-| `BETTER_AUTH_SECRET`     | better-auth default     | Signing secret; required in production                               |
-| `BETTER_AUTH_URL`        | request origin          | Public base URL of the server                                        |
-| `DB_URL`                 | `data/data.db`          | SQLite file; a relative value resolves from the working directory    |
+| Variable              | Default                 | Purpose                                                           |
+| --------------------- | ----------------------- | ----------------------------------------------------------------- |
+| `SERVER_PORT`         | `9000`                  | HTTP port                                                         |
+| `SERVER_HOST`         | `localhost`             | Bind address                                                      |
+| `SERVER_IDLE_TIMEOUT` | `120`                   | Idle connection timeout in seconds                                |
+| `APP_URL`             | `http://localhost:5173` | The origin users open; better-auth's base URL and trusted origin  |
+| `BETTER_AUTH_SECRET`  | better-auth default     | Signing secret; required in production                            |
+| `DB_URL`              | `data/data.db`          | SQLite file; a relative value resolves from the working directory |
+
+The `SERVER_*` variables control where the process listens; `APP_URL` is where users reach it. The browser only ever talks to `APP_URL`: the server serves the SPA there, and in development Vite (the `APP_URL` default) proxies `/api` to the server. So every browser request is same-origin, and the server has no CORS layer. Compose sets `APP_URL` to `http://localhost:9000` unless you override it.
 
 ## Commands
 
 Run these from the project root:
 
-| Command               | Purpose                                                              |
-| --------------------- | -------------------------------------------------------------------- |
-| `bun run dev`         | Start the server and the SPA dev server (Turbo)                      |
-| `bun run check`       | Lint, then type-check every workspace, including the SPA             |
-| `bun run type-check`  | Type-check every workspace                                           |
-| `bun run lint`        | Lint with Biome                                                      |
-| `bun run format`      | Format with Biome                                                    |
-| `bun run build`       | Build the SPA, then bundle the server with it                        |
-| `bun run test`        | Run tests in workspaces that define `test`                           |
-| `bun run db:generate` | Regenerate the better-auth schema, then write a SQL migration        |
-| `bun run db:migrate`  | Apply pending migrations                                             |
+| Command               | Purpose                                                       |
+| --------------------- | ------------------------------------------------------------- |
+| `bun run dev`         | Start the server and the SPA dev server (Turbo)               |
+| `bun run check`       | Lint, then type-check every workspace, including the SPA      |
+| `bun run type-check`  | Type-check every workspace                                    |
+| `bun run lint`        | Lint with Biome                                               |
+| `bun run format`      | Format with Biome                                             |
+| `bun run build`       | Build the SPA, then bundle the server with it                 |
+| `bun run test`        | Run tests in workspaces that define `test`                    |
+| `bun run db:generate` | Regenerate the better-auth schema, then write a SQL migration |
+| `bun run db:migrate`  | Apply pending migrations                                      |
 
 ## Add a resource
 
