@@ -1,29 +1,23 @@
-import path from "node:path";
-import { svelte } from "@sveltejs/vite-plugin-svelte";
+import adapter from "@sveltejs/adapter-static";
+
+import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [
     tailwindcss(),
-    svelte({
+    sveltekit({
       compilerOptions: {
-        experimental: {
-          async: true,
-        },
+        // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
+        runes: ({ filename }) =>
+          filename.split(/[/\\]/).includes("node_modules") ? undefined : true,
+        experimental: { async: true },
       },
+
+      adapter: adapter({
+        fallback: "index.html",
+      }),
     }),
   ],
-  resolve: {
-    alias: {
-      $lib: path.resolve("./src/lib"),
-    },
-  },
-  server: {
-    // Forward API and docs requests to the Effect server so /api/* never falls back to the SPA.
-    proxy: {
-      "/api": "http://localhost:9000",
-    },
-  },
 });

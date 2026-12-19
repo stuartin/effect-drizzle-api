@@ -3,14 +3,18 @@
   import PencilIcon from "@lucide/svelte/icons/pencil";
   import Trash2Icon from "@lucide/svelte/icons/trash-2";
   import XIcon from "@lucide/svelte/icons/x";
-  import type { Todo } from "@repo/domain/Todos";
+  import type { Todo } from "@repo/domain/todos";
   import { Exit } from "effect";
   import { useAtomSet } from "effect-atom-svelte";
-  import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Checkbox } from "$lib/components/ui/checkbox/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import { deleteTodoAtom, describeFailure, updateTodoAtom } from "$lib/todos";
+  import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
+  import { Button } from "#lib/components/ui/button/index.js";
+  import { Checkbox } from "#lib/components/ui/checkbox/index.js";
+  import { Input } from "#lib/components/ui/input/index.js";
+  import {
+    deleteTodoAtom,
+    describeFailure,
+    updateTodoAtom,
+  } from "#lib/todos.ts";
 
   let { todo }: { todo: Todo } = $props();
 
@@ -67,8 +71,8 @@
   const focusOnMount = (node: HTMLElement) => node.focus();
 </script>
 
-<li class="group grid gap-1 py-2">
-  <div class="flex min-h-9 items-center gap-3">
+<li class="group gap-1 grid py-2">
+  <div class="flex items-center gap-3 min-h-9">
     <Checkbox
       id={checkboxId}
       checked={todo.completed}
@@ -79,7 +83,7 @@
 
     {#if editing}
       <Input
-        class="h-8 flex-1"
+        class="flex-1 h-8"
         bind:value={draft}
         {onkeydown}
         disabled={pending}
@@ -107,7 +111,7 @@
       <label
         for={checkboxId}
         class={[
-          "flex-1 cursor-pointer text-sm break-words",
+          "flex-1 cursor-pointer text-sm wrap-break-word",
           todo.completed && "text-muted-foreground line-through",
         ]}
         ondblclick={startEditing}
@@ -116,7 +120,7 @@
       </label>
 
       <div
-        class="flex gap-1 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
+        class="flex gap-1 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 transition-opacity"
       >
         <Button
           size="icon-sm"
@@ -169,6 +173,6 @@
   </div>
 
   {#if error}
-    <p class="pl-7 text-sm text-destructive" role="alert">{error}</p>
+    <p class="pl-7 text-destructive text-sm" role="alert">{error}</p>
   {/if}
 </li>

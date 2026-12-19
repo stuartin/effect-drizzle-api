@@ -1,8 +1,12 @@
 export { cn } from "cn";
 
-// biome-ignore lint/suspicious/noExplicitAny: matches any child/children prop type
+// biome-ignore lint/suspicious/noExplicitAny: set by shadcn-svelte
 export type WithoutChild<T> = T extends { child?: any } ? Omit<T, "child"> : T;
-// biome-ignore lint/suspicious/noExplicitAny: matches any child/children prop type
-export type WithoutChildren<T> = T extends { children?: any } ? Omit<T, "children"> : T;
+// biome-ignore lint/suspicious/noExplicitAny: set by shadcn-svelte
+export type WithoutChildren<T> = T extends { children?: any }
+  ? Omit<T, "children">
+  : T;
 export type WithoutChildrenOrChild<T> = WithoutChildren<WithoutChild<T>>;
-export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?: U | null };
+export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & {
+  ref?: U | null;
+};

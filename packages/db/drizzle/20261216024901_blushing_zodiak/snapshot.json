@@ -2,9 +2,7 @@
   "version": "7",
   "dialect": "sqlite",
   "id": "f5bf66d4-a794-4f2b-a650-e4b1ae6d6b36",
-  "prevIds": [
-    "00000000-0000-0000-0000-000000000000"
-  ],
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
   "ddl": [
     {
       "name": "todos",
@@ -63,9 +61,7 @@
     {
       "table": "todos",
       "name": "todos_pk",
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "entityType": "pks"
     }

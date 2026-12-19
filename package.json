@@ -2,12 +2,9 @@
   "name": "effect-drizzle-api",
   "private": true,
   "type": "module",
-  "overrides": {
-    "@effect/platform-node-shared": "4.2.0"
-  },
   "packageManager": "bun@1.4.2",
   "scripts": {
-    "check": "bun run --if-present lint && bun run type-check && bun run --if-present infra:check",
+    "check": "bun run --if-present lint && bun run type-check",
     "type-check": "turbo run type-check",
     "build": "turbo run build",
     "dev": "turbo run dev",
@@ -17,15 +14,16 @@
     "lint": "biome lint",
     "test": "turbo run test",
     "prepare": "effect-language-service patch",
-    "db:generate": "bun run --filter '@repo/db' db:generate"
+    "db:generate": "turbo run db:generate",
+    "db:migrate": "bun run --filter '@repo/db' db:migrate"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.7",
-    "@effect/language-service": "^0.87.5",
-    "@types/bun": "^1.4.5",
+    "@effect/language-service": "catalog:",
+    "@types/bun": "catalog:",
     "turbo": "^2.11.11",
-    "typescript": "6.0.3",
-    "vitest": "^5.1.0"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "engines": {
     "node": ">=24"
@@ -34,7 +32,19 @@
     "apps/spa",
     "apps/server",
     "packages/config-typescript",
+    "packages/auth",
     "packages/db",
     "packages/domain"
-  ]
+  ],
+  "catalog": {
+    "@effect/language-service": "^0.87.5",
+    "@effect/platform-bun": "4.2.0",
+    "@effect/sql-sqlite-bun": "^4.2.1",
+    "@types/bun": "^1.4.5",
+    "@yielded/auth": "^0.1.0-beta.50",
+    "add": "^2.0.9",
+    "effect": "4.2.0",
+    "typescript": "6.0.3",
+    "vitest": "^5.1.0"
+  }
 }

@@ -4,21 +4,22 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "build": "rm -rf public && mkdir -p public && cp -R ../spa/dist/* public/ && bun build src/index.ts --outdir dist --target bun --minify",
+    "build": "rm -rf public && mkdir -p public && cp -R ../spa/build/* public/ && bun build src/index.ts --outdir dist --target bun --minify",
     "dev": "cd ../../ && bun --watch apps/server/src/index.ts",
     "type-check": "tsc --noEmit",
     "clean": "git clean -xdf .cache .turbo dist node_modules"
   },
   "dependencies": {
-    "@effect/platform-bun": "4.2.0",
-    "effect": "4.2.0",
+    "@effect/platform-bun": "catalog:",
+    "effect": "catalog:",
+    "@repo/auth": "workspace:*",
     "@repo/domain": "workspace:*",
     "@repo/db": "workspace:*"
   },
   "devDependencies": {
     "@repo/config-typescript": "workspace:*",
     "@repo/spa": "workspace:*",
-    "@types/bun": "^1.4.4",
-    "vitest": "^5.1.0"
+    "@types/bun": "catalog:",
+    "vitest": "catalog:"
   }
 }

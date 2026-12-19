@@ -11,6 +11,7 @@ COPY apps/server/package.json apps/server/
 COPY packages/config-typescript/package.json packages/config-typescript/
 COPY packages/db/package.json packages/db/
 COPY packages/domain/package.json packages/domain/
+COPY packages/auth/package.json packages/auth/
 # --ignore-scripts skips the root `prepare` script (an editor-only TypeScript patch).
 RUN bun install --frozen-lockfile --ignore-scripts
 

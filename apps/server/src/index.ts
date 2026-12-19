@@ -1,18 +1,19 @@
 import { BunHttpServer, BunRuntime } from "@effect/platform-bun";
 import * as BunPath from "@effect/platform-bun/BunPath";
-import { DB } from "@repo/db";
-import { Api } from "@repo/domain/Api";
+import { AuthLayer } from "@repo/auth";
+import { DBService } from "@repo/db";
+import { Api } from "@repo/domain/api";
 import { Array as Arr, Effect, Layer, String as Str } from "effect";
-import { HttpRouter, HttpServer, HttpStaticServer } from "effect/http";
+import { HttpRouter, HttpStaticServer } from "effect/http";
 import { HttpApiBuilder } from "effect/http-api";
 import { Path } from "effect/Path";
-import { DocsLayer } from "./api/Docs";
-import { TodosLayer } from "./api/Todos";
+import { DocsLayer } from "./api/docs";
+import { TodosLayer } from "./api/todos";
 import { ServerConfig } from "./config";
 
 const ApiLayers = HttpApiBuilder.layer(Api).pipe(
   Layer.provide(TodosLayer),
-  Layer.provide(DB.layer),
+  Layer.provide(DBService.layer),
 );
 
 const SpaLayer = HttpStaticServer.layer({
@@ -25,7 +26,12 @@ const SpaLayer = HttpStaticServer.layer({
 });
 
 // NOTE: Modules append additional routers through Layer.mergeAll.
-const AllRoutesLayers = Layer.mergeAll(DocsLayer, ApiLayers, SpaLayer);
+const AllRoutesLayers = Layer.mergeAll(
+  AuthLayer,
+  DocsLayer,
+  ApiLayers,
+  SpaLayer,
+);
 
 // NOTE: Modules append additional server layers through Layer.mergeAll.
 const ServerLayers = Layer.mergeAll(BunHttpServer.layerConfig(ServerConfig));
@@ -53,10 +59,7 @@ const main = Effect.gen(function* () {
     ),
   );
 
-  return HttpRouter.serve(CorsRouters).pipe(
-    HttpServer.withLogAddress,
-    Layer.provide(ServerLayers),
-  );
+  return HttpRouter.serve(CorsRouters).pipe(Layer.provide(ServerLayers));
 }).pipe(Layer.unwrap, Layer.launch);
 
 BunRuntime.runMain(main);

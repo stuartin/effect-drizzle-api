@@ -1,4 +1,4 @@
-import { Api } from "@repo/domain/Api";
+import { Api } from "@repo/domain/api";
 import { Config, Effect } from "effect";
 import { FetchHttpClient } from "effect/http";
 import { AtomHttpApi } from "effect-atom-svelte";

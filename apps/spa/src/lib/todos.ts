@@ -1,4 +1,4 @@
-import type { InsertTodos, Todo, UpdateTodos } from "@repo/domain/Todos";
+import type { InsertTodos, Todo, UpdateTodos } from "@repo/domain/todos";
 import { Cause, Effect, Predicate } from "effect";
 import { Atom, Reactivity } from "effect/reactivity";
 import { ApiClient } from "./api";

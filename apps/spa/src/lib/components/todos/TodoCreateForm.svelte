@@ -2,10 +2,10 @@
   import PlusIcon from "@lucide/svelte/icons/plus";
   import { Exit } from "effect";
   import { useAtomSet } from "effect-atom-svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import { Label } from "$lib/components/ui/label/index.js";
-  import { createTodoAtom, describeFailure } from "$lib/todos";
+  import { Button } from "#lib/components/ui/button/index.js";
+  import { Input } from "#lib/components/ui/input/index.js";
+  import { Label } from "#lib/components/ui/label/index.js";
+  import { createTodoAtom, describeFailure } from "#lib/todos.ts";
 
   const create = useAtomSet(createTodoAtom, { mode: "promiseExit" });
 
@@ -32,7 +32,7 @@
   }
 </script>
 
-<form class="grid gap-2" {onsubmit}>
+<form class="gap-2 grid" {onsubmit}>
   <Label for="new-todo" class="sr-only">New todo</Label>
   <div class="flex gap-2">
     <Input
@@ -49,6 +49,6 @@
     </Button>
   </div>
   {#if error}
-    <p class="text-sm text-destructive" role="alert">{error}</p>
+    <p class="text-destructive text-sm" role="alert">{error}</p>
   {/if}
 </form>

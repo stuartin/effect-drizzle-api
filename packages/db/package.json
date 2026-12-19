@@ -11,21 +11,24 @@
     "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
-    "@effect/platform-bun": "4.2.0",
-    "@effect/sql-sqlite-bun": "^4.2.1",
+    "@effect/platform-bun": "catalog:",
+    "@effect/sql-sqlite-bun": "catalog:",
+    "@yielded/auth": "catalog:",
     "drizzle-orm": "^1.0.0-rc.6",
-    "effect": "4.2.0"
+    "effect": "catalog:"
   },
   "devDependencies": {
     "@repo/config-typescript": "workspace:*",
-    "@types/bun": "^1.4.5",
+    "@types/bun": "catalog:",
     "drizzle-kit": "^1.0.0-rc.6",
-    "vitest": "^5.1.0"
+    "vitest": "catalog:"
   },
   "exports": {
     ".": "./src/database.ts",
+    "./bun-database": "./src/bun-database.ts",
+    "./schema": "./src/schema/index.ts",
     "./types": "./src/types.ts",
     "./errors": "./src/errors.ts",
-    "./TodoRepository": "./src/todos/TodoRepository.ts"
+    "./repos": "./src/repos/index.ts"
   }
 }

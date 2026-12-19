@@ -20,6 +20,8 @@ services:
     environment:
       DB_URL: /data/data.db
       SERVER_ALLOWED_ORIGINS: ${SERVER_ALLOWED_ORIGINS:-http://localhost:9000}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:9000}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
     volumes:
       - db-data:/data
     depends_on:

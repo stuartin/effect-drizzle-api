@@ -5,7 +5,14 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": ["dist/**", "public/**"]
+      "outputs": ["dist/**", "public/**", "build/**"]
+    },
+    "db:generate": {
+      "cache": false
+    },
+    "@repo/db#db:generate": {
+      "dependsOn": ["@repo/auth#db:generate"],
+      "cache": false
     },
     "dev": {
       "persistent": true,

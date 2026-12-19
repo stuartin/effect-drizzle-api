@@ -62,17 +62,18 @@ curl -X POST http://localhost:9000/api/v1/todos \
 
 ## Run with Docker
 
-The production image serves the API, the docs and the built SPA from one Bun process on port 9000. From the project root:
+The production image serves the API, the docs and the built SPA from one Bun process on port 9000. better-auth needs a secret in production, so put `BETTER_AUTH_SECRET` in a `.env` file at the project root (gitignored), which Compose reads. Then, from the project root:
 
 ```sh
+echo "BETTER_AUTH_SECRET=$(openssl rand -base64 32)" >> .env
 docker compose up --build
 ```
 
 Then open `http://localhost:9000`.
 
-| Service   | What it does                                                                  |
-| --------- | ----------------------------------------------------------------------------- |
-| `migrate` | Applies pending migrations from `packages/db/drizzle`, then exits             |
+| Service   | What it does                                                                   |
+| --------- | ------------------------------------------------------------------------------ |
+| `migrate` | Applies pending migrations from `packages/db/drizzle`, then exits              |
 | `server`  | Starts after `migrate` succeeds and serves the app with `DB_URL=/data/data.db` |
 
 The SQLite database, and its WAL files, live in the `db-data` named volume mounted at `/data`, so data survives container rebuilds. `migrate` runs `drizzle-kit migrate` on every `up` and skips migrations already applied, so run `bun run db:generate` in `packages/db` after a schema change and rebuild. Run `docker compose down -v` to delete the database.

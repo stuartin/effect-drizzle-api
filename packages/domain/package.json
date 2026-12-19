@@ -8,16 +8,17 @@
     "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo"
   },
   "dependencies": {
-    "effect": "4.2.0",
-    "@repo/db": "workspace:*"
+    "@repo/db": "workspace:*",
+    "@yielded/auth": "catalog:",
+    "effect": "catalog:"
   },
   "devDependencies": {
     "@repo/config-typescript": "workspace:*",
-    "vitest": "^5.1.0"
+    "vitest": "catalog:"
   },
   "exports": {
-    "./Api": "./src/Api.ts",
-    "./Todos": "./src/todos/Todos.ts",
-    "./TodosApi": "./src/todos/TodosApi.ts"
+    "./api": "./src/api.ts",
+    "./todos": "./src/apis/todos.ts",
+    "./todos/contract": "./src/apis/todos-contract.ts"
   }
 }

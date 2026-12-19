@@ -1,3 +1,4 @@
+import * as BunPath from "@effect/platform-bun/BunPath";
 import { Config, Effect, Path } from "effect";
 
 /**
@@ -14,4 +15,4 @@ export const DBConfig = Effect.gen(function* () {
   return yield* Config.all({
     url: Config.String("DB_URL").pipe(Config.withDefault(defaultUrl)),
   });
-});
+}).pipe(Effect.provide(BunPath.layer));

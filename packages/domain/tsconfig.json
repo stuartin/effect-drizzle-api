@@ -3,12 +3,12 @@
   "compilerOptions": {
     "rootDir": "src",
     "outDir": "./dist",
-    // "noEmit": true,
-    // "declaration": false,
-    // "declarationMap": false,
-    "composite": true,
-    "declaration": true,
-    "declarationMap": true,
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+    // "composite": true,
+    // "declaration": true,
+    // "declarationMap": true,
     "skipLibCheck": true
   },
   "include": ["src"],
