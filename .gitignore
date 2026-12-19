@@ -40,3 +40,11 @@ result-*
 packages/db/data.db
 packages/db/data.db-shm
 packages/db/data.db-wal
+
+# sveltekit
+.svelte-kit
+build
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
