@@ -1,4 +1,3 @@
-import { DBID } from "@repo/db/types";
 import { Schema } from "effect";
 import {
   HttpApiEndpoint,
@@ -6,8 +5,9 @@ import {
   HttpApiSchema,
   OpenApi,
 } from "effect/http-api";
-import { ApiError, ApiNotFoundError, ApiQueryError } from "../errors";
-import { InsertTodos, Todo, UpdateTodos } from "./todos";
+import { ApiError, ApiNotFoundError, ApiQueryError } from "../../errors";
+import { DBID } from "../../shared";
+import { Todo, TodoInsert, TodoUpdate } from "./todos-schema";
 
 export class TodosGroup extends HttpApiGroup.make("todos")
   .add(
@@ -25,7 +25,7 @@ export class TodosGroup extends HttpApiGroup.make("todos")
   )
   .add(
     HttpApiEndpoint.post("create", "/", {
-      payload: InsertTodos,
+      payload: TodoInsert,
       success: Todo.pipe(HttpApiSchema.status(201)),
       error: [ApiError, ApiQueryError],
     }).annotate(OpenApi.Description, "Create a todo"),
@@ -33,7 +33,7 @@ export class TodosGroup extends HttpApiGroup.make("todos")
   .add(
     HttpApiEndpoint.patch("update", "/:id", {
       params: { id: DBID },
-      payload: UpdateTodos,
+      payload: TodoUpdate,
       success: Todo,
       error: [ApiNotFoundError, ApiError, ApiQueryError],
     }).annotate(OpenApi.Description, "Update a todo"),

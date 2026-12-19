@@ -36,7 +36,7 @@ Server settings are defined in `src/config.ts`. `DB_URL` is read by `@repo/db`.
 | File               | Purpose                                            |
 | ------------------ | -------------------------------------------------- |
 | `src/index.ts`     | Composes the API, docs, CORS and Bun server layers |
-| `src/api/Todos.ts` | Todo handlers that delegate to `TodoRepository`    |
+| `src/api/Todos.ts` | Todo handlers that delegate to `TodosRepository`    |
 | `src/api/Docs.ts`  | Scalar docs at `/api/v1`                           |
 | `src/config.ts`    | Server configuration                               |
 

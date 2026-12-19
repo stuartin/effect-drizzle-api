@@ -1,11 +1,11 @@
-import { TodoRepository } from "@repo/db/repos";
+import { TodosRepository } from "@repo/db/repos";
 import { Api } from "@repo/domain/api";
 import { Effect, Layer } from "effect";
 import { HttpApiBuilder } from "effect/http-api";
 
 export const TodosHandlers = HttpApiBuilder.group(Api, "todos", (handlers) =>
   Effect.gen(function* () {
-    const todos = yield* TodoRepository;
+    const todos = yield* TodosRepository;
 
     return handlers
       .handle("get", ({ params }) => todos.get(params.id))
@@ -22,5 +22,5 @@ export const TodosHandlers = HttpApiBuilder.group(Api, "todos", (handlers) =>
 
 export const TodosLayer = Layer.provideMerge(
   TodosHandlers,
-  TodoRepository.layer,
+  TodosRepository.layer,
 );

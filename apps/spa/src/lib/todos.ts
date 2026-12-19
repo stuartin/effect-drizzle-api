@@ -1,4 +1,4 @@
-import type { InsertTodos, Todo, UpdateTodos } from "@repo/domain/todos";
+import type { Todo, TodoInsert, TodoUpdate } from "@repo/domain/todos";
 import { Cause, Effect, Predicate } from "effect";
 import { Atom, Reactivity } from "effect/reactivity";
 import { ApiClient } from "./api";
@@ -11,7 +11,7 @@ export const todosAtom = ApiClient.query("todos", "list", {
 });
 
 export const createTodoAtom = ApiClient.runtime.fn(
-  Effect.fnUntraced(function* (payload: InsertTodos) {
+  Effect.fnUntraced(function* (payload: TodoInsert) {
     const client = yield* ApiClient;
     return yield* client.todos
       .create({ payload })
@@ -23,7 +23,7 @@ export const createTodoAtom = ApiClient.runtime.fn(
 // atom would cancel row A's request when row B is toggled.
 export const updateTodoAtom = Atom.family((id: Todo["id"]) =>
   ApiClient.runtime.fn(
-    Effect.fnUntraced(function* (payload: UpdateTodos) {
+    Effect.fnUntraced(function* (payload: TodoUpdate) {
       const client = yield* ApiClient;
       return yield* client.todos
         .update({ params: { id }, payload })

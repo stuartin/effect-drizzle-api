@@ -1,10 +1,20 @@
-import {
-  DBError,
-  DBNotFoundError,
-  EffectDrizzleQueryError,
-} from "@repo/db/errors";
 import { Schema } from "effect";
 import { HttpApiSchema } from "effect/http-api";
+
+export class DBNotFoundError extends Schema.TaggedError<DBNotFoundError>()(
+  "NotFoundError",
+  { id: Schema.Int },
+) {}
+
+export class DBError extends Schema.TaggedError<DBError>()("DBError", {
+  message: Schema.String,
+}) {}
+
+/** A query that failed in the database. The SQL is logged on the server and never sent to clients. */
+export class DBQueryError extends Schema.TaggedError<DBQueryError>()(
+  "QueryError",
+  { message: Schema.String },
+) {}
 
 export const ApiNotFoundError = DBNotFoundError.pipe(
   HttpApiSchema.status(404),
@@ -26,7 +36,8 @@ export const ApiError = DBError.pipe(
 ).annotate({
   description: "ApiError",
 });
-export const ApiQueryError = EffectDrizzleQueryError.pipe(
+
+export const ApiQueryError = DBQueryError.pipe(
   HttpApiSchema.status(500),
   Schema.annotateEncoded({
     identifier: "ApiQueryError",

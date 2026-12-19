@@ -1,29 +1,24 @@
-import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
-import { type Effect, Schema } from "effect";
-import type { DBError, DBNotFoundError } from "./errors";
-
-export const DBID = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1));
-export type DBID = typeof DBID.Type;
+import type {
+  DBError,
+  DBNotFoundError,
+  DBQueryError,
+} from "@repo/domain/errors";
+import type { DBID } from "@repo/domain/shared";
+import type { Effect } from "effect";
 
 export type Repository<Select, Insert, Update> = {
   readonly get: (
     id: DBID,
-  ) => Effect.Effect<Select, DBNotFoundError | EffectDrizzleQueryError>;
-  readonly list: () => Effect.Effect<
-    ReadonlyArray<Select>,
-    EffectDrizzleQueryError
-  >;
+  ) => Effect.Effect<Select, DBNotFoundError | DBQueryError>;
+  readonly list: () => Effect.Effect<ReadonlyArray<Select>, DBQueryError>;
   readonly create: (
     insert: Insert,
-  ) => Effect.Effect<Select, EffectDrizzleQueryError | DBError>;
+  ) => Effect.Effect<Select, DBQueryError | DBError>;
   readonly update: (
     id: DBID,
     input: Update,
-  ) => Effect.Effect<
-    Select,
-    DBNotFoundError | EffectDrizzleQueryError | DBError
-  >;
+  ) => Effect.Effect<Select, DBNotFoundError | DBQueryError | DBError>;
   readonly delete: (
     id: DBID,
-  ) => Effect.Effect<void, DBNotFoundError | EffectDrizzleQueryError>;
+  ) => Effect.Effect<void, DBNotFoundError | DBQueryError>;
 };

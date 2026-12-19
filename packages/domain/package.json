@@ -8,7 +8,6 @@
     "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo"
   },
   "dependencies": {
-    "@repo/db": "workspace:*",
     "@yielded/auth": "catalog:",
     "effect": "catalog:"
   },
@@ -18,7 +17,9 @@
   },
   "exports": {
     "./api": "./src/api.ts",
-    "./todos": "./src/apis/todos.ts",
-    "./todos/contract": "./src/apis/todos-contract.ts"
+    "./errors": "./src/errors.ts",
+    "./shared": "./src/shared.ts",
+    "./todos": "./src/features/todos/todos-schema.ts",
+    "./todos/contract": "./src/features/todos/todos-api.ts"
   }
 }

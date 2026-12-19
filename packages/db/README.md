@@ -6,19 +6,19 @@ See the [project README](../../README.md) for installation and workspace command
 
 ## Exports
 
-| Import                    | Contents                                                                                |
-| ------------------------- | --------------------------------------------------------------------------------------- |
-| `@repo/db`                | `DB` service: a Drizzle client over `@effect/sql-sqlite-bun`, plus `DB.layer`           |
-| `@repo/db/TodoRepository` | `TodoRepository` service and layer; `SelectTodos`, `InsertTodos`, `UpdateTodos` schemas |
-| `@repo/db/types`          | `DBID` schema and the generic `Repository<Select, Insert, Update>` type                 |
-| `@repo/db/errors`         | `DBNotFoundError`, `DBError`, and Drizzle's `EffectDrizzleQueryError`                   |
+| Import                     | Contents                                                                               |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| `@repo/db`                 | `DB` service: a Drizzle client over `@effect/sql-sqlite-bun`, plus `DB.layer`          |
+| `@repo/db/TodosRepository` | `TodosRepository` service and layer; `SelectTodos`, `TodoInsert`, `TodoUpdate` schemas |
+| `@repo/db/types`           | `DBID` schema and the generic `Repository<Select, Insert, Update>` type                |
+| `@repo/db/errors`          | `DBNotFoundError`, `DBError`, and Drizzle's `EffectDrizzleQueryError`                  |
 
 `src/schema.ts` defines the tables. `src/relations.ts` registers them for the relational query API (`db.query.*`). `drizzle-orm/effect-schema` derives the repository schemas from the tables, and `@repo/domain` builds the HTTP contracts from those.
 
 Consumers provide `DB.layer` under the repository layer:
 
 ```ts
-TodoRepository.layer.pipe(Layer.provide(DB.layer));
+TodosRepository.layer.pipe(Layer.provide(DB.layer));
 ```
 
 ## Database

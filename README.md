@@ -6,8 +6,8 @@ The Drizzle table is the single source of truth. Drizzle's `effect-schema` integ
 
 ```text
 schema.ts (Drizzle table)
-  └─► TodoRepository  — select/insert/update schemas + CRUD service   (@repo/db)
-        └─► Todo, InsertTodos, UpdateTodos, TodoGroup — HTTP contracts  (@repo/domain)
+  └─► TodosRepository  — select/insert/update schemas + CRUD service   (@repo/db)
+        └─► Todo, TodoInsert, TodoUpdate, TodoGroup — HTTP contracts  (@repo/domain)
               └─► handlers, CORS, Scalar docs, Bun server               (apps/api)
 ```
 
@@ -86,7 +86,7 @@ Keep host port 9000: the SPA calls the API at `http://localhost:9000`, the `SPA_
 | -------------------------------------------------------- | ------------------------------------------------------------------ |
 | [apps/api](apps/api)                                     | Bun HTTP server: Todo handlers, CORS, Scalar docs at `/api/v1`     |
 | [packages/domain](packages/domain)                       | HTTP API contracts (`Api`, `TodoGroup`) and HTTP error mappings    |
-| [packages/db](packages/db)                               | Drizzle schema, `DB` service, `TodoRepository`, drizzle-kit config |
+| [packages/db](packages/db)                               | Drizzle schema, `DB` service, `TodosRepository`, drizzle-kit config |
 | [packages/config-typescript](packages/config-typescript) | Shared `tsconfig` base                                             |
 
 Each workspace README covers its own configuration and commands.

@@ -51,7 +51,7 @@
         "tailwind-variants": "^4.1.0",
         "tailwindcss": "^4.3.5",
         "tw-animate-css": "^1.5.0",
-        "typescript": "^6.0.3",
+        "typescript": "catalog:",
         "vite": "^8.3.8",
       },
     },
@@ -81,6 +81,7 @@
       "dependencies": {
         "@effect/platform-bun": "catalog:",
         "@effect/sql-sqlite-bun": "catalog:",
+        "@repo/domain": "workspace:*",
         "@yielded/auth": "catalog:",
         "drizzle-orm": "^1.0.0-rc.6",
         "effect": "catalog:",
@@ -96,7 +97,6 @@
       "name": "@repo/domain",
       "version": "0.0.0",
       "dependencies": {
-        "@repo/db": "workspace:*",
         "@yielded/auth": "catalog:",
         "effect": "catalog:",
       },
@@ -112,7 +112,6 @@
     "@effect/sql-sqlite-bun": "^4.2.1",
     "@types/bun": "^1.4.5",
     "@yielded/auth": "^0.1.0-beta.50",
-    "add": "^2.0.9",
     "effect": "4.2.0",
     "typescript": "6.0.3",
     "vitest": "^5.1.0",

@@ -1,5 +1,5 @@
 import { HttpApi } from "effect/http-api";
-import { TodosGroup } from "./apis/todos-contract";
+import { TodosGroup } from "./features/todos/todos-api";
 
 export const API_PREFIX = "/api/v1";
 

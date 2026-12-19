@@ -13,6 +13,7 @@
   "dependencies": {
     "@effect/platform-bun": "catalog:",
     "@effect/sql-sqlite-bun": "catalog:",
+    "@repo/domain": "workspace:*",
     "@yielded/auth": "catalog:",
     "drizzle-orm": "^1.0.0-rc.6",
     "effect": "catalog:"
@@ -28,7 +29,6 @@
     "./bun-database": "./src/bun-database.ts",
     "./schema": "./src/schema/index.ts",
     "./types": "./src/types.ts",
-    "./errors": "./src/errors.ts",
     "./repos": "./src/repos/index.ts"
   }
 }
