@@ -7,8 +7,8 @@ import { Effect, Layer } from "effect";
 import { HttpRouter, HttpStaticServer } from "effect/http";
 import { HttpApiBuilder } from "effect/http-api";
 import { Path } from "effect/Path";
-import { DocsLayer } from "./api/docs";
-import { TodosLayer } from "./api/todos";
+import { DocsLayer } from "./api/docs-api";
+import { TodosLayer } from "./api/todos-api";
 import { ServerConfig } from "./config";
 
 const ApiLayers = HttpApiBuilder.layer(Api).pipe(

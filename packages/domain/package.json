@@ -18,7 +18,6 @@
     "./api": "./src/api.ts",
     "./errors": "./src/errors.ts",
     "./shared": "./src/shared.ts",
-    "./todos": "./src/features/todos/todos-schema.ts",
-    "./todos/contract": "./src/features/todos/todos-api.ts"
+    "./todos": "./src/features/todos/todos-schema.ts"
   }
 }
