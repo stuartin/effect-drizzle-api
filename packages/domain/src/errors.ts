@@ -1,7 +1,27 @@
 import { Effect, Schema } from "effect";
 import { EntityId } from "./shared";
 
-export class NotFoundError extends Schema.TaggedError<NotFoundError>()(
+/**
+ * `Schema.TaggedError` for errors returned by the API. TaggedError leaves the
+ * encoded struct unnamed, so OpenAPI names it `<Tag>Encoded`; this names it
+ * `<Tag>`.
+ */
+export const TaggedApiError =
+  <Self>() =>
+  <Tag extends string, const Fields extends Schema.Struct.Fields>(
+    tag: Tag,
+    fields: Fields,
+    annotations?: Schema.Annotations.Declaration<
+      Self,
+      readonly [Schema.TaggedStruct<Tag, Fields>]
+    >,
+  ) =>
+    Schema.Error<Self>(tag)(
+      Schema.TaggedStruct(tag, fields).annotate({ identifier: tag }),
+      annotations,
+    );
+
+export class NotFoundError extends TaggedApiError<NotFoundError>()(
   "NotFoundError",
   {
     id: EntityId,
@@ -20,7 +40,7 @@ export class NotFoundError extends Schema.TaggedError<NotFoundError>()(
   },
 ) {}
 
-export class ServerError extends Schema.TaggedError<ServerError>()(
+export class ServerError extends TaggedApiError<ServerError>()(
   "ServerError",
   {
     message: Schema.String.pipe(
@@ -39,7 +59,7 @@ export class ServerError extends Schema.TaggedError<ServerError>()(
   },
 ) {}
 
-export class QueryError extends Schema.TaggedError<QueryError>()(
+export class QueryError extends TaggedApiError<QueryError>()(
   "QueryError",
   {
     message: Schema.String.pipe(

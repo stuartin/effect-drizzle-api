@@ -9,16 +9,18 @@ export class BetterAuthApiError extends Data.TaggedError("BetterAuthApiError")<{
   readonly message: string;
 }> {}
 
-export class UnauthorizedError extends Schema.TaggedError<UnauthorizedError>()(
+// the same as an TaggedApiError, but set manually because we cant import form @repo/domain
+export class UnauthorizedError extends Schema.Error<UnauthorizedError>(
   "UnauthorizedError",
-  {
+)(
+  Schema.TaggedStruct("UnauthorizedError", {
     message: Schema.String.pipe(
       Schema.optional,
       Schema.withConstructorDefault(
         Effect.succeed("Unauthorized. Missing or invalid authentication."),
       ),
     ),
-  },
+  }).annotate({ identifier: "UnauthorizedError" }),
   {
     httpApiStatus: 401,
     description: "Unauthorized. Missing or invalid authentication.",
