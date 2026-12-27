@@ -1,3 +1,4 @@
+import { AuthMiddleware } from "@repo/auth/middleware";
 import { Schema } from "effect";
 import {
   HttpApiEndpoint,
@@ -5,7 +6,7 @@ import {
   HttpApiSchema,
   OpenApi,
 } from "effect/http-api";
-import { ApiError, ApiNotFoundError, ApiQueryError } from "../../errors";
+import { NotFoundError, QueryError, ServerError } from "../../errors";
 import { EntityId } from "../../shared";
 import { Todo, TodoInsert, TodoUpdate } from "./todos-schema";
 
@@ -14,20 +15,20 @@ export class TodosGroup extends HttpApiGroup.make("todos")
     HttpApiEndpoint.get("get", "/:id", {
       params: { id: EntityId },
       success: Todo,
-      error: [ApiNotFoundError, ApiQueryError],
+      error: [NotFoundError, QueryError],
     }).annotate(OpenApi.Description, "Get a todo"),
   )
   .add(
     HttpApiEndpoint.get("list", "/", {
       success: Schema.Array(Todo),
-      error: ApiQueryError,
+      error: [QueryError],
     }).annotate(OpenApi.Description, "List all todos"),
   )
   .add(
     HttpApiEndpoint.post("create", "/", {
       payload: TodoInsert,
       success: Todo.pipe(HttpApiSchema.status(201)),
-      error: [ApiError, ApiQueryError],
+      error: [ServerError, QueryError],
     }).annotate(OpenApi.Description, "Create a todo"),
   )
   .add(
@@ -35,16 +36,17 @@ export class TodosGroup extends HttpApiGroup.make("todos")
       params: { id: EntityId },
       payload: TodoUpdate,
       success: Todo,
-      error: [ApiNotFoundError, ApiError, ApiQueryError],
+      error: [NotFoundError, ServerError, QueryError],
     }).annotate(OpenApi.Description, "Update a todo"),
   )
   .add(
     HttpApiEndpoint.delete("delete", "/:id", {
       params: { id: EntityId },
       success: HttpApiSchema.NoContent,
-      error: [ApiNotFoundError, ApiQueryError],
+      error: [NotFoundError, QueryError],
     }).annotate(OpenApi.Description, "Delete a todo"),
   )
+  .middleware(AuthMiddleware)
   .prefix("/todos")
   .annotate(OpenApi.Title, "Todos")
   .annotate(OpenApi.Description, "Todo operations") {}

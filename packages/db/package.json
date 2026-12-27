@@ -8,11 +8,14 @@
     "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo",
     "db:push": "drizzle-kit push",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "auth:generate": "bun --bun x auth@latest generate --config ./src/auth.ts --output ./src/schema/auth-schema.ts --yes"
   },
   "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.7.30",
     "@effect/platform-bun": "catalog:",
     "@effect/sql-sqlite-bun": "catalog:",
+    "@repo/auth": "workspace:*",
     "@repo/domain": "workspace:*",
     "drizzle-orm": "^1.0.0-rc.6",
     "effect": "catalog:"
@@ -25,9 +28,9 @@
   },
   "exports": {
     ".": "./src/database.ts",
-    "./bun-database": "./src/bun-database.ts",
     "./schema": "./src/schema/index.ts",
     "./types": "./src/types.ts",
-    "./repos": "./src/repos/index.ts"
+    "./repos": "./src/repos/index.ts",
+    "./auth": "./src/auth.ts"
   }
 }

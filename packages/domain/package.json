@@ -8,6 +8,7 @@
     "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo"
   },
   "dependencies": {
+    "@repo/auth": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

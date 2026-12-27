@@ -1,7 +1,9 @@
 import { BunHttpServer, BunRuntime } from "@effect/platform-bun";
 import * as BunPath from "@effect/platform-bun/BunPath";
-import { AuthLayer } from "@repo/auth";
+import { AuthMiddlewareLayer } from "@repo/auth/middleware";
+import { AuthApiLayer } from "@repo/auth/server";
 import { DBService } from "@repo/db";
+import { auth } from "@repo/db/auth";
 import { Api } from "@repo/domain/api";
 import { Effect, Layer } from "effect";
 import { HttpRouter, HttpStaticServer } from "effect/http";
@@ -14,6 +16,7 @@ import { ServerConfig } from "./config";
 const ApiLayers = HttpApiBuilder.layer(Api).pipe(
   Layer.provide(TodosLayer),
   Layer.provide(DBService.layer),
+  Layer.provide(AuthMiddlewareLayer(auth)),
 );
 
 const SpaLayer = HttpStaticServer.layer({
@@ -25,8 +28,8 @@ const SpaLayer = HttpStaticServer.layer({
   spa: true,
 });
 
-const AllRoutesLayers = Layer.mergeAll(
-  AuthLayer,
+const AllRouteLayers = Layer.mergeAll(
+  AuthApiLayer(auth),
   DocsLayer,
   ApiLayers,
   SpaLayer,
@@ -34,7 +37,7 @@ const AllRoutesLayers = Layer.mergeAll(
 
 const ServerLayers = Layer.mergeAll(BunHttpServer.layerConfig(ServerConfig));
 
-const main = HttpRouter.serve(AllRoutesLayers).pipe(
+const main = HttpRouter.serve(AllRouteLayers).pipe(
   Layer.provide(ServerLayers),
   Layer.launch,
 );

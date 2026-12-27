@@ -4,12 +4,12 @@ import { eq } from "drizzle-orm";
 import { Context, Effect, Layer } from "effect";
 import { DBService } from "../database";
 import { todos } from "../schema";
-import type { Repository } from "../types";
-import { itemOrDBError, itemOrNotFoundError, toDBQueryError } from "../utils";
+import type { AuthenticatedRepository } from "../types";
+import { itemOrNotFoundError, itemOrServerError, toQueryError } from "../utils";
 
 export class TodosRepository extends Context.Service<
   TodosRepository,
-  Repository<Todo, TodoInsert, TodoUpdate>
+  AuthenticatedRepository<Todo, TodoInsert, TodoUpdate>
 >()("@repo/db/TodosRepository") {
   static readonly layer = Layer.effect(
     TodosRepository,
@@ -17,11 +17,9 @@ export class TodosRepository extends Context.Service<
       const db = yield* DBService;
 
       return TodosRepository.of({
-        get: Effect.fn("TodosRepository.get")(function* (id) {
+        get: Effect.fn("TodosRepository.get")(function* (_session, id) {
           const item = yield* db.query.todos.findFirst({
-            where: {
-              id,
-            },
+            where: { id },
           });
 
           if (!item) {
@@ -29,24 +27,28 @@ export class TodosRepository extends Context.Service<
           }
 
           return item;
-        }, toDBQueryError),
+        }, toQueryError),
 
-        list: Effect.fn("TodosRepository.list")(function* () {
+        list: Effect.fn("TodosRepository.list")(function* (_session) {
           const items = yield* db.query.todos.findMany();
           return items;
-        }, toDBQueryError),
+        }, toQueryError),
 
-        create: Effect.fn("TodosRepository.create")(function* (item) {
+        create: Effect.fn("TodosRepository.create")(function* (_session, item) {
           const newItem = yield* db
             .insert(todos)
             .values(item)
             .returning()
-            .pipe(itemOrDBError);
+            .pipe(itemOrServerError);
 
           return newItem;
-        }, toDBQueryError),
+        }, toQueryError),
 
-        update: Effect.fn("TodosRepository.update")(function* (id, item) {
+        update: Effect.fn("TodosRepository.update")(function* (
+          _session,
+          id,
+          item,
+        ) {
           const newItem = yield* db
             .update(todos)
             .set(item)
@@ -55,15 +57,15 @@ export class TodosRepository extends Context.Service<
             .pipe((effect) => itemOrNotFoundError(id, effect));
 
           return newItem;
-        }, toDBQueryError),
+        }, toQueryError),
 
-        delete: Effect.fn("TodosRepository.delete")(function* (id) {
+        delete: Effect.fn("TodosRepository.delete")(function* (_session, id) {
           yield* db
             .delete(todos)
             .where(eq(todos.id, id))
             .returning({ id: todos.id })
             .pipe((effect) => itemOrNotFoundError(id, effect));
-        }, toDBQueryError),
+        }, toQueryError),
       });
     }),
   );

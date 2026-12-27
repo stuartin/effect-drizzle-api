@@ -5,11 +5,11 @@ A Todo app on Bun: an [Effect](https://effect.website) v4 HTTP API, [Drizzle](ht
 ## Architecture
 
 ```text
-@repo/domain   schemas, errors, HttpApi contracts (effect only, browser-safe)
-  ├─► @repo/db       Drizzle tables, DBService, repositories
-  │     └─► @repo/auth   better-auth on the same database
-  ├─► apps/spa       SvelteKit SPA with a client derived from the contract
-  └─► apps/server    implements the contract, mounts auth, serves docs and the SPA
+@repo/auth     better-auth: makeAuth, session type, AuthMiddleware
+  └─► @repo/domain   schemas, errors, HttpApi contracts (browser-safe)
+        ├─► @repo/db       Drizzle tables, DBService, repositories, auth instance
+        ├─► apps/spa       SvelteKit SPA with a client derived from the contract
+        └─► apps/server    implements the contract, mounts auth, serves docs and the SPA
 ```
 
 - **Contract first.** `@repo/domain` defines each feature's schemas and `HttpApiGroup`. The server implements them, the SPA gets a typed client from them, and Scalar renders OpenAPI docs from them.

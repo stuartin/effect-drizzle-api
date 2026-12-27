@@ -58,6 +58,14 @@
           }
         }
       }
+    },
+    // shadcn-svelte components are generated: leave them as the CLI writes
+    // them, so `shadcn-svelte add` can update them without lint or format churn.
+    {
+      "includes": ["apps/spa/src/lib/components/ui/**"],
+      "linter": { "enabled": false },
+      "formatter": { "enabled": false },
+      "assist": { "enabled": false }
     }
   ]
 }

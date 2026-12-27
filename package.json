@@ -14,7 +14,7 @@
     "lint": "biome lint",
     "test": "turbo run test",
     "prepare": "effect-language-service patch",
-    "db:generate": "bun run --filter '@repo/auth' auth:generate && bun run --filter '@repo/db' db:generate",
+    "db:generate": "bun run --filter '@repo/db' auth:generate && bun run --filter '@repo/db' db:generate",
     "db:migrate": "bun run --filter '@repo/db' db:migrate"
   },
   "devDependencies": {

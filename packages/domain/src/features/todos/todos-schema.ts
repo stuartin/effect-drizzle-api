@@ -3,7 +3,9 @@ import { EntityId } from "../../shared";
 
 // Checked against the Drizzle tables in @repo/db: see src/schema/app-schema-type-checks.ts.
 
-const title = Schema.String.annotate({ description: "The todo title" });
+const title = Schema.String.check(
+  Schema.isMinLength(1, { message: "Enter a title" }),
+).annotate({ description: "The todo title" });
 const completed = Schema.Boolean.annotate({
   description: "Whether the todo is complete or not",
 });

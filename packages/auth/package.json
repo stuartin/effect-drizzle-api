@@ -5,13 +5,9 @@
   "type": "module",
   "scripts": {
     "type-check": "tsc --noEmit",
-    "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo",
-    "auth:generate": "bun --bun x auth@latest generate --config ./src/auth.ts --output ../db/src/schema/auth-schema.ts --yes"
+    "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo"
   },
   "dependencies": {
-    "@better-auth/drizzle-adapter": "^1.7.30",
-    "@repo/db": "workspace:*",
-    "@repo/domain": "workspace:*",
     "better-auth": "^1.7.5",
     "effect": "catalog:"
   },
@@ -20,6 +16,10 @@
     "vitest": "catalog:"
   },
   "exports": {
-    ".": "./src/index.ts"
+    "./client": "./src/client/index.ts",
+    "./client/types": "./src/client/types.ts",
+    "./server": "./src/server/index.ts",
+    "./middleware": "./src/middleware.ts",
+    "./errors": "./src/errors.ts"
   }
 }

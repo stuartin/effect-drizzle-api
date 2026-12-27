@@ -1,15 +1,15 @@
-import { DBError, DBQueryError, NotFoundError } from "@repo/domain/errors";
+import { NotFoundError, QueryError, ServerError } from "@repo/domain/errors";
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
 import { Effect } from "effect";
 
-export const itemOrDBError = <A, E, R>(
+export const itemOrServerError = <A, E, R>(
   effect: Effect.Effect<ReadonlyArray<A>, E, R>,
-): Effect.Effect<A, E | DBError, R> =>
+): Effect.Effect<A, E | ServerError, R> =>
   effect.pipe(
     Effect.flatMap((rows) =>
       rows[0]
         ? Effect.succeed(rows[0])
-        : Effect.fail(new DBError({ message: "Failed to create item" })),
+        : Effect.fail(new ServerError({ message: "Failed to create item" })),
     ),
   );
 
@@ -25,14 +25,14 @@ export const itemOrNotFoundError = <A, E, R>(
     ),
   );
 
-export const toDBQueryError = <A, E, R>(
+export const toQueryError = <A, E, R>(
   effect: Effect.Effect<A, E | EffectDrizzleQueryError, R>,
 ) =>
   effect.pipe(
     Effect.catchTag("EffectDrizzleQueryError", (error) =>
       Effect.logError("Database query failed", error).pipe(
         Effect.andThen(
-          Effect.fail(new DBQueryError({ message: "Database query failed" })),
+          Effect.fail(new QueryError({ message: "Database query failed" })),
         ),
       ),
     ),

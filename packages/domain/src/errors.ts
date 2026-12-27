@@ -1,48 +1,60 @@
-import { Schema } from "effect";
-import { HttpApiSchema } from "effect/http-api";
+import { Effect, Schema } from "effect";
 
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()(
   "NotFoundError",
-  { id: Schema.Int },
-) {}
-
-export class DBError extends Schema.TaggedError<DBError>()("DBError", {
-  message: Schema.String,
-}) {}
-
-export class DBQueryError extends Schema.TaggedError<DBQueryError>()(
-  "QueryError",
-  { message: Schema.String },
-) {}
-
-export const ApiNotFoundError = NotFoundError.pipe(
-  HttpApiSchema.status(404),
-  Schema.annotateEncoded({
-    identifier: "NotFoundError",
+  {
+    id: Schema.Int,
+    message: Schema.String.pipe(
+      Schema.optional,
+      Schema.withConstructorDefault(
+        Effect.succeed(
+          "The server cannot find the requested URL or resource with.",
+        ),
+      ),
+    ),
+  },
+  {
+    httpApiStatus: 404,
     description: "The server cannot find the requested URL or resource.",
-  }),
-).annotate({
-  description: "NotFoundError",
-});
+  },
+) {}
 
-export const ApiError = DBError.pipe(
-  HttpApiSchema.status(500),
-  Schema.annotateEncoded({
-    identifier: "ApiError",
+export class ServerError extends Schema.TaggedError<ServerError>()(
+  "ServerError",
+  {
+    message: Schema.String.pipe(
+      Schema.optional,
+      Schema.withConstructorDefault(
+        Effect.succeed(
+          "The server encountered an unexpected error that prevented it from fulfilling the request.",
+        ),
+      ),
+    ),
+  },
+  {
+    httpApiStatus: 500,
     description:
       "The server encountered an unexpected error that prevented it from fulfilling the request.",
-  }),
-).annotate({
-  description: "ApiError",
-});
+  },
+) {}
 
-export const ApiQueryError = DBQueryError.pipe(
-  HttpApiSchema.status(500),
-  Schema.annotateEncoded({
-    identifier: "ApiQueryError",
+export class QueryError extends Schema.TaggedError<QueryError>()(
+  "QueryError",
+  {
+    message: Schema.String.pipe(
+      Schema.optional,
+      Schema.withConstructorDefault(
+        Effect.succeed(
+          "The server encountered an unexpected error trying to perform the requested query.",
+        ),
+      ),
+    ),
+  },
+  {
+    httpApiStatus: 500,
     description:
       "The server encountered an unexpected error trying to perform the requested query.",
-  }),
-).annotate({
-  description: "ApiQueryError",
-});
+  },
+) {}
+
+export { UnauthorizedError } from "@repo/auth/errors";

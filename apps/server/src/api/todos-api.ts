@@ -1,3 +1,4 @@
+import { AuthSessionService } from "@repo/auth/middleware";
 import { TodosRepository } from "@repo/db/repos";
 import { Api } from "@repo/domain/api";
 import { Effect, Layer } from "effect";
@@ -8,14 +9,40 @@ export const TodosHandlers = HttpApiBuilder.group(Api, "todos", (handlers) =>
     const todos = yield* TodosRepository;
 
     return handlers
-      .handle("get", ({ params }) => todos.get(params.id))
-      .handle("list", () => todos.list())
-      .handle("create", ({ payload }) => todos.create(payload))
-      .handle("update", ({ params, payload }) =>
-        todos.update(params.id, payload),
+      .handle(
+        "get",
+        Effect.fn("todos.get")(function* ({ params }) {
+          const session = yield* AuthSessionService;
+          return yield* todos.get(session, params.id);
+        }),
       )
-      .handle("delete", ({ params }) =>
-        todos.delete(params.id).pipe(Effect.asVoid),
+      .handle(
+        "list",
+        Effect.fn("todos.list")(function* () {
+          const session = yield* AuthSessionService;
+          return yield* todos.list(session);
+        }),
+      )
+      .handle(
+        "create",
+        Effect.fn("todos.create")(function* ({ payload }) {
+          const session = yield* AuthSessionService;
+          return yield* todos.create(session, payload);
+        }),
+      )
+      .handle(
+        "update",
+        Effect.fn("todos.update")(function* ({ params, payload }) {
+          const session = yield* AuthSessionService;
+          return yield* todos.update(session, params.id, payload);
+        }),
+      )
+      .handle(
+        "delete",
+        Effect.fn("todos.delete")(function* ({ params }) {
+          const session = yield* AuthSessionService;
+          return yield* todos.delete(session, params.id).pipe(Effect.asVoid);
+        }),
       );
   }),
 );
