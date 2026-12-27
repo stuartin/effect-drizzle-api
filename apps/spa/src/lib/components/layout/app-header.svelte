@@ -15,9 +15,11 @@
   ];
 </script>
 
-<header class="bg-background/95 supports-backdrop-filter:bg-background/60 backdrop-blur border-b sticky top-0 z-40">
-  <nav class="flex items-center gap-1 mx-auto px-4 h-14 max-w-5xl">
-    <a href="/" class="mr-4 font-semibold">effect-drizzle</a>
+<header
+  class="top-0 z-40 sticky bg-background/95 supports-backdrop-filter:bg-background/60 backdrop-blur border-b"
+>
+  <nav class="flex items-center gap-1 mx-auto px-4 max-w-5xl h-14">
+    <a href="/" class="mr-4 font-semibold">app-demo</a>
 
     {#snippet navLinks(loggedIn: boolean)}
       {#each links.filter((link) => loggedIn || !link.requiresAuth) as link (link.href)}

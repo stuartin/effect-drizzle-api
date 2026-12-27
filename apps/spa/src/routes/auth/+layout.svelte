@@ -9,6 +9,6 @@
   <ModeToggle />
 </div>
 
-<main class="flex flex-col justify-center items-center px-4 py-8 min-h-svh">
+<main class="flex flex-col flex-1 justify-center items-center px-4 py-8">
   {@render children()}
 </main>

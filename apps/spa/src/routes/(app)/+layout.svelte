@@ -5,7 +5,7 @@
   let { children }: LayoutProps = $props();
 </script>
 
-<div class="flex flex-col min-h-svh">
+<div class="flex flex-col flex-1">
   <AppHeader />
   <main class="flex-1 mx-auto px-4 py-8 w-full max-w-5xl">
     {@render children()}
