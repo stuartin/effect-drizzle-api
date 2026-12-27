@@ -22,7 +22,7 @@
     submit: {
       atom: registerAtom,
       payload: ({ name, email, password: { value: password } }) => ({
-        payload: { name, email, password },
+        payload: { name, email, password, callbackURL: "/auth/verify-email" },
         reactivityKeys: authAtomKeys,
       }),
     },

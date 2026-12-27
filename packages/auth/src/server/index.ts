@@ -33,6 +33,18 @@ export const makeAuth = ({ database, basePath }: MakeAuthOptions) => {
         ),
       revokeSessionsOnPasswordReset: true,
     },
+    emailVerification: {
+      sendOnSignUp: true,
+      autoSignInAfterVerification: true,
+      // TODO: send this by email once an email provider is set up.
+      // Just logs to console for now
+      sendVerificationEmail: ({ user, url }) =>
+        Effect.runPromise(
+          Effect.logInfo("auth: email verification requested").pipe(
+            Effect.annotateLogs({ email: user.email, url }),
+          ),
+        ),
+    },
     advanced: {
       cookiePrefix: BETTER_AUTH_COOKIE_PREFIX,
       database: { generateId: () => createId() },
