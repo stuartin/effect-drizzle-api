@@ -17,10 +17,20 @@ export const Todo = Schema.Struct({
   }),
   title,
   completed,
-  createdAt: Schema.Date,
-  updatedAt: Schema.Date,
+  createdAt: Schema.DateFromString.pipe(
+    Schema.annotateEncoded({
+      description: "When the todo was created, as an ISO 8601 timestamp in UTC",
+      format: "date-time",
+    }),
+  ),
+  updatedAt: Schema.DateFromString.pipe(
+    Schema.annotateEncoded({
+      description: "When the todo was updated, as an ISO 8601 timestamp in UTC",
+      format: "date-time",
+    }),
+  ),
 }).annotate({
-  identifier: "Todo", // Required for it to appear as a named Model in Scalar
+  identifier: "Todo",
   description: "A todo item",
 });
 export type Todo = typeof Todo.Type;
