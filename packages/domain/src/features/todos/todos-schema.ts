@@ -12,6 +12,9 @@ const completed = Schema.Boolean.annotate({
 
 export const Todo = Schema.Struct({
   id: EntityId,
+  userId: Schema.String.annotate({
+    description: "The id of the user that created the todo",
+  }),
   title,
   completed,
   createdAt: Schema.Date,

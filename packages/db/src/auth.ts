@@ -12,6 +12,7 @@ const { url } = Effect.runSync(DBConfig);
 
 export const auth = makeAuth({
   database: drizzleAdapter(drizzle({ client: new Database(url), relations }), {
+    usePlural: true,
     provider: "sqlite",
     schema,
   }),

@@ -1,6 +1,6 @@
 import { NotFoundError } from "@repo/domain/errors";
 import type { Todo, TodoInsert, TodoUpdate } from "@repo/domain/todos";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { Context, Effect, Layer } from "effect";
 import { DBService } from "../database";
 import { todos } from "../schema";
@@ -17,9 +17,9 @@ export class TodosRepository extends Context.Service<
       const db = yield* DBService;
 
       return TodosRepository.of({
-        get: Effect.fn("TodosRepository.get")(function* (_session, id) {
+        get: Effect.fn("TodosRepository.get")(function* (session, id) {
           const item = yield* db.query.todos.findFirst({
-            where: { id },
+            where: { id, userId: session.user.id },
           });
 
           if (!item) {
@@ -29,15 +29,17 @@ export class TodosRepository extends Context.Service<
           return item;
         }, toQueryError),
 
-        list: Effect.fn("TodosRepository.list")(function* (_session) {
-          const items = yield* db.query.todos.findMany();
+        list: Effect.fn("TodosRepository.list")(function* (session) {
+          const items = yield* db.query.todos.findMany({
+            where: { userId: session.user.id },
+          });
           return items;
         }, toQueryError),
 
-        create: Effect.fn("TodosRepository.create")(function* (_session, item) {
+        create: Effect.fn("TodosRepository.create")(function* (session, item) {
           const newItem = yield* db
             .insert(todos)
-            .values(item)
+            .values({ ...item, userId: session.user.id })
             .returning()
             .pipe(itemOrServerError);
 
@@ -45,24 +47,24 @@ export class TodosRepository extends Context.Service<
         }, toQueryError),
 
         update: Effect.fn("TodosRepository.update")(function* (
-          _session,
+          session,
           id,
           item,
         ) {
           const newItem = yield* db
             .update(todos)
             .set(item)
-            .where(eq(todos.id, id))
+            .where(and(eq(todos.id, id), eq(todos.userId, session.user.id)))
             .returning()
             .pipe((effect) => itemOrNotFoundError(id, effect));
 
           return newItem;
         }, toQueryError),
 
-        delete: Effect.fn("TodosRepository.delete")(function* (_session, id) {
+        delete: Effect.fn("TodosRepository.delete")(function* (session, id) {
           yield* db
             .delete(todos)
-            .where(eq(todos.id, id))
+            .where(and(eq(todos.id, id), eq(todos.userId, session.user.id)))
             .returning({ id: todos.id })
             .pipe((effect) => itemOrNotFoundError(id, effect));
         }, toQueryError),
