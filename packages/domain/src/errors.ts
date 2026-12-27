@@ -1,9 +1,10 @@
 import { Effect, Schema } from "effect";
+import { EntityId } from "./shared";
 
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()(
   "NotFoundError",
   {
-    id: Schema.Int,
+    id: EntityId,
     message: Schema.String.pipe(
       Schema.optional,
       Schema.withConstructorDefault(

@@ -1,3 +1,4 @@
+import { createId } from "@paralleldrive/cuid2";
 import { type BetterAuthOptions, betterAuth } from "better-auth";
 import { openAPI } from "better-auth/plugins";
 import { Effect, Option, Redacted } from "effect";
@@ -34,6 +35,7 @@ export const makeAuth = ({ database, basePath }: MakeAuthOptions) => {
     },
     advanced: {
       cookiePrefix: BETTER_AUTH_COOKIE_PREFIX,
+      database: { generateId: () => createId() },
     },
     database,
     plugins: [openAPI({ path: "/" })],

@@ -8,6 +8,7 @@
     "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo"
   },
   "dependencies": {
+    "@paralleldrive/cuid2": "catalog:",
     "better-auth": "^1.7.5",
     "effect": "catalog:"
   },

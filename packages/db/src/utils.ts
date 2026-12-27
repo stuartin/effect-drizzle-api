@@ -1,4 +1,5 @@
 import { NotFoundError, QueryError, ServerError } from "@repo/domain/errors";
+import type { EntityId } from "@repo/domain/shared";
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
 import { Effect } from "effect";
 
@@ -14,7 +15,7 @@ export const itemOrServerError = <A, E, R>(
   );
 
 export const itemOrNotFoundError = <A, E, R>(
-  id: number,
+  id: EntityId,
   effect: Effect.Effect<ReadonlyArray<A>, E, R>,
 ): Effect.Effect<A, E | NotFoundError, R> =>
   effect.pipe(
